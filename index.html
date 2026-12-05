@@ -14,6 +14,7 @@
 <link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="marca/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="marca/apple-touch-icon-180.png">
+<link rel="alternate" type="application/rss+xml" title="Pílula de Pricing" href="blog/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Newsreader:ital,opsz,wght@1,6..72,400..500&display=swap" rel="stylesheet">
@@ -126,7 +127,7 @@ footer img{height:36px;width:auto;display:block}
   .geo svg{opacity:.45;right:-180px}
 }
 @media (max-width:640px){
-  .topo ul{display:none}
+  .topo ul li:not(.blog){display:none}
   section{padding:68px 0}
   .abertura .wrap{padding-top:64px;padding-bottom:72px}
   .linha>li{grid-template-columns:1fr;gap:6px}
@@ -142,6 +143,7 @@ footer img{height:36px;width:auto;display:block}
         <li><a href="#resultados">Resultados</a></li>
         <li><a href="#atuacao">Atuação</a></li>
         <li><a href="#trajetoria">Trajetória</a></li>
+        <li class="blog"><a href="blog/">Blog</a></li>
         <li><a href="#contato">Contato</a></li>
       </ul>
     </nav>
@@ -259,7 +261,7 @@ footer img{height:36px;width:auto;display:block}
 <footer>
   <div class="wrap">
     <img src="marca/rj-assinatura-escuro.svg" alt="Rodrigo Jeronimo" width="145" height="36">
-    <span>© <span id="y">2026</span> Rodrigo Jeronimo · São Paulo, Brasil · <a href="marca/">Manual da marca</a></span>
+    <span>© <span id="y">2026</span> Rodrigo Jeronimo · São Paulo, Brasil · <a href="blog/">Blog</a> · <a href="marca/">Manual da marca</a></span>
   </div>
 </footer>
 <script>document.getElementById('y').textContent=new Date().getFullYear();</script>
