@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rodrigo Jeronimo</title>
+<meta name="description" content="Rodrigo Jeronimo: Pricing & Underwriting em seguro viagem e assistência ao viajante. São Paulo.">
+<meta property="og:title" content="Rodrigo Jeronimo | Pricing & Underwriting">
+<meta property="og:description" content="Precificação e subscrição de seguro viagem e assistência ao viajante.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://rodrigojeronimo.com.br/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3bb3'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3ERJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sóbrio, executivo, preciso; um cartão de visitas, não um currículo longo.
+   IDEA: o cartão de embarque, objeto do mundo de viagem onde dado, risco e preço se encontram.
+   PICTURE: um cartão de embarque grande no topo, com rota Dados → Preço e canhoto destacável.
+   COLOUR and TYPE: azul cobalto de companhia aérea dominante, branco, coral do canhoto como acento; Barlow Semi Condensed + Inter.
+   LAYOUT: faixa cobalto no topo com nome e cartão, números em faixa branca, trajetória em linha do tempo, contato em faixa cobalto. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1226);--ink:light-dark(#121729,#eef1fb);--mute:light-dark(#566079,#a9b2cc);
+--line:light-dark(#e3e7f2,#252c4a);--soft:light-dark(#f3f5fb,#141a33);
+--co:#1f3bb3;--co2:light-dark(#1f3bb3,#7f98ff);--coral:#ef5a43;--paper:light-dark(#ffffff,#f6f7fb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,.disp{font-family:"Barlow Semi Condensed","Arial Narrow",sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:700}
+h3{font-size:22px;font-weight:600}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.lead{font-size:17px;color:var(--mute);max-width:62ch}
+
+/* topo */
+.top{background:var(--co);color:#fff;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;inset:auto -10% -40% 40%;height:120%;background:radial-gradient(closest-side,rgba(255,255,255,.12),transparent);pointer-events:none}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:18px max(5vw,16px);max-width:calc(1240px + 10vw);margin:0 auto;position:relative;z-index:2}
+nav .brand{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:20px;text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;opacity:.85;font-size:15px;padding:10px 0;display:inline-block}
+nav ul a:hover,nav ul a:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(24px,4vw,56px) max(5vw,16px) clamp(56px,7vw,104px);max-width:calc(1240px + 10vw);margin:0 auto;position:relative;z-index:1}
+.hero h1{font-size:clamp(48px,7vw,84px);font-weight:700;letter-spacing:-.01em}
+.hero .role{font-family:"Barlow Semi Condensed",sans-serif;font-size:clamp(22px,2.4vw,28px);font-weight:500;margin:14px 0 18px;opacity:.95}
+.hero p{font-size:17px;max-width:46ch;margin:0 0 28px;color:#dfe5ff}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:2px solid #fff;transition:transform .15s}
+.btn.solid{background:#fff;color:var(--co)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.btn svg{width:18px;height:18px}
+
+/* cartão de embarque */
+.pass{display:grid;grid-template-columns:minmax(0,1fr) 128px;background:var(--paper);color:#121729;border-radius:20px;box-shadow:0 30px 60px -20px rgba(4,10,40,.55),0 2px 0 rgba(255,255,255,.4) inset;transform:rotate(-2deg);animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:rotate(-2deg) translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){.pass{animation:none}html{scroll-behavior:auto}}
+.pass .main{padding:24px 26px 22px}
+.pass .head{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#566079;border-bottom:1px solid #e3e7f2;padding-bottom:12px}
+.pass .head b{font-family:"Barlow Semi Condensed",sans-serif;font-size:18px;color:var(--co)}
+.route{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;margin:20px 0 18px}
+.route .city{font-family:"Barlow Semi Condensed",sans-serif}
+.route .city b{display:block;font-size:clamp(34px,4vw,46px);line-height:1;color:#121729}
+.route .city span{font-size:13px;color:#566079}
+.route .city.to{text-align:right}
+.route svg{width:100%;height:40px;overflow:visible}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 16px}
+.fields div{font-size:13px;color:#566079}
+.fields b{display:block;font-size:15px;color:#121729;font-weight:600;line-height:1.3}
+.stub{background:var(--coral);color:#fff;border-radius:0 20px 20px 0;position:relative;padding:22px 16px;display:flex;flex-direction:column;justify-content:space-between;border-left:2px dashed rgba(255,255,255,.75)}
+.stub::before,.stub::after{content:"";position:absolute;left:-13px;width:24px;height:24px;border-radius:50%;background:var(--co)}
+.stub::before{top:-12px}.stub::after{bottom:-12px}
+.stub small{display:block;font-size:13px;opacity:.9}
+.stub b{font-family:"Barlow Semi Condensed",sans-serif;font-size:30px;line-height:1}
+.bars{display:flex;gap:2px;height:52px;align-items:stretch}
+.bars i{background:#fff;flex:1}
+
+/* números */
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);margin-top:36px}
+.num{padding:28px 24px 28px 0;border-bottom:1px solid var(--line)}
+.num:not(:nth-child(3n+1)){padding-left:24px;border-left:1px solid var(--line)}
+.num b{font-family:"Barlow Semi Condensed",sans-serif;font-size:clamp(40px,5vw,56px);font-weight:700;color:var(--co2);line-height:1;display:block;white-space:nowrap}
+.num span{display:block;margin-top:10px;max-width:30ch}
+.num em{display:block;font-style:normal;font-size:13px;color:var(--mute);margin-top:6px}
+
+/* o que faço */
+.soft{background:var(--soft)}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+.pillar{background:var(--bg);border-radius:16px;padding:28px;border:1px solid var(--line)}
+.pillar svg{width:44px;height:44px;margin-bottom:18px}
+.pillar p{margin:10px 0 0;color:var(--mute)}
+
+/* trajetória */
+.split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(28px,5vw,80px)}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 34px 28px}
+.tl li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--co2)}
+.tl li:first-child::before{background:var(--coral);border-color:var(--coral)}
+.tl .when{font-size:14px;color:var(--mute);white-space:nowrap}
+.tl h3{margin:4px 0 2px}
+.tl .co{font-weight:600;color:var(--co2)}
+.tl ul{margin:10px 0 0;padding-left:18px;color:var(--mute)}
+.tl ul li{padding:0 0 4px;border:0}
+.tl ul li::before{display:none}
+.side h3{margin-top:28px}
+.side p{margin:6px 0 0;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tags span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+
+/* contato */
+.contact{background:var(--co);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
+.contact p{color:#dfe5ff;max-width:52ch}
+.links{display:grid;gap:12px}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.3);text-decoration:none;font-size:17px}
+.links a span{opacity:.75;font-size:14px}
+.links a:hover b{text-decoration:underline;text-underline-offset:4px}
+.links b{overflow-wrap:anywhere}
+footer{background:var(--co);color:#c6d0ff;font-size:13px;padding:20px max(5vw,16px) 32px;border-top:1px solid rgba(255,255,255,.15)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+@media(max-width:900px){
+ .hero,.split,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+ .pillars{grid-template-columns:minmax(0,1fr)}
+ .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .num,.num:not(:nth-child(3n+1)){padding:24px 16px 24px 0;border-left:0}
+ .num:nth-child(2n){padding-left:16px;border-left:1px solid var(--line)}
+}
+@media(max-width:600px){
+ nav ul{display:none}
+ .pass{grid-template-columns:minmax(0,1fr) 84px;transform:none;animation:none}
+ .pass .main{padding:18px}
+ .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stub b{font-size:22px}
+ .stub{padding:18px 12px}
+ .bars{height:40px}
+ .nums{grid-template-columns:minmax(0,1fr)}
+ .num:nth-child(2n){padding-left:0;border-left:0}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <nav aria-label="Principal">
+  <a class="brand" href="#">Rodrigo Jeronimo</a>
+  <ul>
+   <li><a href="#resultados">Resultados</a></li>
+   <li><a href="#atuacao">Atuação</a></li>
+   <li><a href="#trajetoria">Trajetória</a></li>
+   <li><a href="#contato">Contato</a></li>
+  </ul>
+ </nav>
+ <div class="hero">
+  <div>
+   <h1>Rodrigo Jeronimo</h1>
+   <div class="role">Pricing &amp; Underwriting em seguro viagem e assistência ao viajante</div>
+   <p>Transformo dados de risco, demanda e sinistralidade em preço: produtos que protegem o viajante e carteiras que entregam margem. Mais de dez anos entre turismo, aviação e seguros.</p>
+   <div class="cta">
+    <a class="btn solid" href="https://www.linkedin.com/in/rodrigojeronimo/" rel="noopener">
+     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm7 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4V9.5Z"/></svg>
+     LinkedIn
+    </a>
+   </div>
+  </div>
+
+  <div class="pass" role="img" aria-label="Cartão de embarque ilustrativo: rota de Dados para Preço, passageiro Rodrigo Jeronimo, classe Pricing e Underwriting">
+   <div class="main">
+    <div class="head"><b>RJ</b><span>Cartão de embarque</span></div>
+    <div class="route">
+     <div class="city"><b>DAD</b><span>Dados e risco</span></div>
+     <svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M4 32 Q100 -10 196 32" fill="none" stroke="#1f3bb3" stroke-width="2" stroke-dasharray="5 6" vector-effect="non-scaling-stroke"/>
+      <circle cx="4" cy="32" r="4" fill="#1f3bb3"/><circle cx="196" cy="32" r="4" fill="#ef5a43"/>
+     </svg>
+     <div class="city to"><b>PRC</b><span>Preço rentável</span></div>
+    </div>
+    <div class="fields">
+     <div>Passageiro<b>Rodrigo Jeronimo</b></div>
+     <div>Classe<b>Pricing &amp; Underwriting</b></div>
+     <div>Base<b>São Paulo</b></div>
+     <div>Ramo<b>Seguro viagem</b></div>
+     <div>Também<b>Auto, residencial, saúde</b></div>
+     <div>Idiomas<b>PT · EN · ES</b></div>
+    </div>
+   </div>
+   <div class="stub">
+    <div><small>Portão</small><b>2026</b></div>
+    <div class="bars" aria-hidden="true"></div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section class="band" id="resultados">
+  <div class="wrap">
+   <h2>Preço é estratégia, não tabela</h2>
+   <p class="lead">Alguns resultados das carteiras em que fui responsável pela subscrição e precificação.</p>
+   <div class="nums">
+    <div class="num"><b>+37,7%</b><span>de rentabilidade com testes de elasticidade e mark-up baseado em valor</span><em>Hero Seguros, 2024</em></div>
+    <div class="num"><b>+15,8%</b><span>de rentabilidade no ciclo seguinte de precificação</span><em>Hero Seguros, 2025</em></div>
+    <div class="num"><b>450+</b><span>regras de precificação para mais de 7.000 agências e parceiros</span><em>Hero Seguros</em></div>
+    <div class="num"><b>60%</b><span>do market share de seguro viagem no Brasil na carteira que eu precificava</span><em>Chubb, 2021 a 2022</em></div>
+    <div class="num"><b>4</b><span>analistas liderados, de júnior a especialista</span><em>Coordenação, Hero Seguros</em></div>
+    <div class="num"><b>3 anos</b><span>gerindo o orçamento de receita da LATAM Travel</span><em>LATAM Airlines</em></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="band soft" id="atuacao">
+  <div class="wrap">
+   <h2>Onde eu gero valor</h2>
+   <div class="pillars">
+    <article class="pillar">
+     <svg viewBox="0 0 44 44" fill="none" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="10" fill="#1f3bb3"/><path d="M11 30l7-8 6 5 9-12" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33" cy="15" r="3" fill="#ef5a43"/></svg>
+     <h3>Precificação técnica</h3>
+     <p>Estruturação do processo de pricing, elasticidade de demanda, mark-up baseado em valor e regras por canal, agência e parceiro.</p>
+    </article>
+    <article class="pillar">
+     <svg viewBox="0 0 44 44" fill="none" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="10" fill="#1f3bb3"/><path d="M22 10l10 4v7c0 7-4.5 11-10 13-5.5-2-10-6-10-13v-7l10-4Z" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle cx="22" cy="21" r="3" fill="#ef5a43"/></svg>
+     <h3>Subscrição e risco</h3>
+     <p>Metas de sinistralidade alinhadas com times regionais e globais, apetite de risco e ponte técnica entre pricing e subscrição.</p>
+    </article>
+    <article class="pillar">
+     <svg viewBox="0 0 44 44" fill="none" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="10" fill="#1f3bb3"/><path d="M12 31V19M20 31V13M28 31v-8" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="33" cy="15" r="3" fill="#ef5a43"/></svg>
+     <h3>Produto, receita e dados</h3>
+     <p>Novas coberturas e programas de receita, revenue management com olhar de turismo e automação com bots e painéis em Power BI.</p>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <section class="band" id="trajetoria">
+  <div class="wrap split">
+   <div class="side">
+    <h2>Trajetória</h2>
+    <p class="lead" style="margin-top:14px">Da inteligência de mercado ao pricing de seguros, passando pela aviação: sempre na fronteira entre dado e decisão comercial.</p>
+    <h3>Formação</h3>
+    <p>Pós-graduação em Comunicação e Marketing, FMU (2014)</p>
+    <p>Publicidade e Propaganda, Universidade Metodista de São Paulo (2012)</p>
+    <h3>Idiomas</h3>
+    <p>Português nativo, inglês e espanhol avançados</p>
+    <h3>Ferramentas e temas</h3>
+    <div class="tags"><span>Pricing</span><span>Underwriting</span><span>Revenue management</span><span>Elasticidade</span><span>Sinistralidade</span><span>Power BI</span><span>Excel avançado</span><span>Automação</span><span>Liderança</span></div>
+   </div>
+   <ol class="tl">
+    <li><span class="when">nov 2026 · atual</span><h3>Especialista de Precificação</h3><span class="co">Europ Assistance Brasil</span>
+     <ul><li>Responsável técnico pela estruturação da precificação da linha de Viagem</li><li>Precificação de Mobilidade, Residencial e Saúde; ponto focal com a Subscrição</li></ul></li>
+    <li><span class="when">2023 a 2026</span><h3>Coordenador e Especialista de Subscrição e Precificação</h3><span class="co">Hero Seguros</span>
+     <ul><li>Liderança de 4 analistas; +37,7% de rentabilidade em 2024 e +15,8% em 2025</li><li>Coberturas inéditas e o programa My Hero, com novas linhas de receita</li></ul></li>
+    <li><span class="when">2020 a 2022</span><h3>Especialista de Subscrição</h3><span class="co">Chubb</span>
+     <ul><li>Precificação da carteira líder em seguro viagem no Brasil</li><li>Relatórios para a vice-presidência local e equipes globais nos EUA</li></ul></li>
+    <li><span class="when">2016 a 2020</span><h3>BI, Revenue Management e Estratégia Comercial</h3><span class="co">LATAM Airlines</span>
+     <ul><li>Reestruturação do programa Surpreenda Mastercard</li><li>Automação do cadastro de tarifas, liberando um analista para projetos estratégicos</li></ul></li>
+    <li><span class="when">2013 a 2016</span><h3>Analista de Inteligência de Mercado</h3><span class="co">Somos Educação</span></li>
+   </ol>
+  </div>
+ </section>
+</main>
+
+<section class="band contact" id="contato">
+ <div class="wrap">
+  <div>
+   <h2>Vamos conversar sobre preço, risco e produto</h2>
+   <p>Aberto a trocas sobre pricing de seguros, seguro viagem, assistência e revenue management, além de palestras e projetos.</p>
+  </div>
+  <div class="links">
+   <a href="https://www.linkedin.com/in/rodrigojeronimo/" rel="noopener"><b>linkedin.com/in/rodrigojeronimo</b><span>LinkedIn</span></a>
+  </div>
+ </div>
+</section>
+<footer><div class="wrap"><span>© <span id="y">2026</span> Rodrigo Jeronimo · São Paulo, Brasil</span><span>rodrigojeronimo.com.br</span></div></footer>
+
+<script>
+{
+ const b=document.querySelector('.bars');
+ const w=[3,1,2,1,1,3,1,2,2,1,3,1,1,2,1,3,2,1];
+ b.innerHTML=w.map(n=>`<i style="flex:${n}"></i><span style="flex:1"></span>`).join('');
+ document.getElementById('y').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
