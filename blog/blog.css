@@ -153,6 +153,17 @@ footer img{height:36px;width:auto;display:block}
 
 .navpost .ant{grid-column:1}
 
+/* busca na lista */
+.busca{margin:0 0 30px;max-width:560px}
+.busca .rotulo{display:block;color:var(--cinza);margin-bottom:10px}
+.busca .campo{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 18px;background:#fff;border:1px solid var(--linha);border-radius:999px;transition:border-color .15s,box-shadow .15s}
+.busca .campo:focus-within{border-color:var(--roxo);box-shadow:0 0 0 3px rgba(58,31,77,.12)}
+.busca svg{width:20px;height:20px;flex:none;color:var(--cinza)}
+.busca input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:500 17px/1.4 "Archivo",system-ui,sans-serif;color:var(--tinta)}
+.busca input::placeholder{color:#8d8698}
+.busca-res{margin:12px 0 0;font-size:15px;color:var(--vinho);min-height:1.4em}
+.posts li[hidden]{display:none}
+
 @media (max-width:900px){
   .posts a{grid-template-columns:84px 1fr;gap:6px 20px}
   .posts .n{font-size:40px}
