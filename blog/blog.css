@@ -16,7 +16,8 @@ a{color:inherit}
 .azul{color:var(--azul)} .vinho{color:var(--vinho)}
 
 /* topo */
-.topo{position:sticky;top:0;z-index:50;background:var(--papel);border-bottom:1px solid var(--linha)}
+.topo{position:sticky;top:0;z-index:50;background:var(--papel);border-bottom:1px solid var(--linha);transition:box-shadow .2s}
+.topo.rolou{box-shadow:0 6px 18px -12px rgba(24,20,31,.35)}
 .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
 .topo .marca img{display:block;height:44px;width:auto}
 .topo ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
@@ -174,9 +175,10 @@ footer img{height:36px;width:auto;display:block}
   .geo svg{opacity:.45;right:-180px}
 }
 @media (max-width:640px){
-  .topo ul{gap:18px}
+  .topo ul{gap:16px}
   .topo ul li.opc{display:none}
-  .topo .marca img{height:36px}
+  .topo .wrap{padding:0 20px;min-height:64px}
+  .topo .marca img{height:34px}
   .serie .wrap{padding-top:56px;padding-bottom:64px}
   .lista{padding:60px 0 72px}
   .art-topo .wrap{padding-top:40px;padding-bottom:40px}
@@ -188,6 +190,11 @@ footer img{height:36px;width:auto;display:block}
   .navpost .wrap{grid-template-columns:1fr}
   .navpost .prox,.navpost .ant{grid-column:1}
 }
-@media (max-width:360px){
+@media (max-width:375px){
+  .topo .marca img{height:28px}
   .topo ul{gap:12px}
+}
+@media (max-width:340px){
+  .topo .wrap{padding:0 14px}
+  .topo ul a{font-size:14px}
 }
