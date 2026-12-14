@@ -122,13 +122,14 @@ def pagina(rel, titulo, canonical, descricao, abertura, miolo):
 <body>
 <header class="topo">
   <div class="wrap">
-    <a class="marca" href="{rel}" aria-label="Rodrigo Jeronimo, início"><img src="{rel}marca/rj-assinatura-claro.svg" alt="Rodrigo Jeronimo" width="177" height="44"></a>
+    <a class="marca" href="{rel}" aria-label="Rodrigo Jeronimo, início"><picture><source media="(max-width:640px)" srcset="{rel}marca/rj-monograma-claro.svg"><img src="{rel}marca/rj-assinatura-claro.svg" alt="Rodrigo Jeronimo" width="177" height="44"></picture></a>
     <nav aria-label="Principal">
       <ul>
         <li class="opc"><a href="{rel}">Início</a></li>
         <li><a href="{rel}blog/">Blog</a></li>
         <li><a href="{rel}clipping/" aria-current="page">Clipping</a></li>
         <li class="opc"><a href="{rel}#contato">Contato</a></li>
+        <li class="rota"><a href="https://rota.rodrigojeronimo.com.br/" target="_blank" rel="noopener" title="Rota (acesso restrito)">Rota <svg class="cad" viewBox="0 0 12 14" aria-hidden="true"><rect x="1.5" y="6" width="9" height="7" rx="1.6" fill="currentColor"/><path d="M3.6 6V4.2a2.4 2.4 0 0 1 4.8 0V6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
       </ul>
     </nav>
   </div>
