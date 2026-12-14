@@ -1,0 +1,56 @@
+/* Clipping · complementa ../blog/blog.css */
+/* Clipping: complementa blog.css */
+.serie h1{max-width:15ch}
+.legenda{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.chip.seg i{background:var(--coral)} .chip.avi i{background:var(--azul-claro)}
+.chip.tur i{background:var(--lilas)} .chip.eco i{background:#e9d8a6}
+
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 34px}
+.filtros button{font:600 14px/1 "Archivo",system-ui,sans-serif;color:var(--cinza);background:#fff;border:1px solid var(--linha);border-radius:999px;padding:0 16px;min-height:40px;cursor:pointer}
+.filtros button:hover{color:var(--roxo);border-color:var(--roxo)}
+.filtros button[aria-pressed=true]{background:var(--roxo);border-color:var(--roxo);color:#fff}
+.filtros button:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+
+.edicao{margin:0 0 72px}
+.edicao>header{display:grid;grid-template-columns:120px 1fr;gap:28px;align-items:end;padding-bottom:14px;border-bottom:2px solid var(--roxo)}
+.edicao .dia{font-size:52px;font-weight:800;font-stretch:88%;letter-spacing:-.02em;line-height:1;color:var(--azul)}
+.edicao .dia small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.12em;color:var(--cinza);margin-bottom:6px;font-stretch:100%}
+.edicao h2{margin:0;font-size:clamp(24px,2.6vw,30px);color:var(--roxo)}
+.edicao h2+p{margin:4px 0 0;color:var(--cinza);font-size:15px}
+
+.noticias{list-style:none;margin:0;padding:0}
+.noticias li{display:grid;grid-template-columns:120px 1fr 150px;gap:28px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--linha)}
+.noticias .tema{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cinza);display:flex;align-items:center;gap:8px}
+.noticias .tema i{width:9px;height:9px;border-radius:2px;flex:none}
+.t-seg i{background:var(--vinho)} .t-avi i{background:var(--azul)} .t-tur i{background:var(--roxo)} .t-eco i{background:#9a7a1f}
+.noticias h3{margin:0;font-size:clamp(20px,2.1vw,25px);line-height:1.18}
+.noticias h3 a{text-decoration:none;color:var(--tinta)}
+.noticias h3 a:hover{color:var(--roxo);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.noticias p{margin:8px 0 0;color:var(--cinza);max-width:66ch}
+.noticias .fonte{text-align:right;color:var(--cinza);font-size:14px;font-weight:600}
+.noticias .fonte span{display:block;font-weight:400}
+.vazio{color:var(--cinza);padding:24px 0}
+
+.nota{margin-top:8px;padding:22px 24px;border:1px solid var(--linha);border-left:4px solid var(--azul);border-radius:0 8px 8px 0;background:#fff;font-size:15.5px;color:var(--texto);max-width:760px}
+.nota b{color:var(--roxo)}
+
+@media (max-width:900px){
+  .edicao>header{grid-template-columns:84px 1fr;gap:20px}
+  .edicao .dia{font-size:40px}
+  .noticias li{grid-template-columns:84px 1fr;gap:6px 20px}
+  .noticias .fonte{grid-column:2;text-align:left}
+  .noticias .fonte span{display:inline;margin-left:8px}
+}
+@media (max-width:640px){
+  .noticias li{grid-template-columns:1fr}
+  .noticias .fonte{grid-column:1}
+  .edicao>header{grid-template-columns:1fr;gap:8px}
+}
+
+.arq{display:inline-block;margin-top:8px;font-weight:700;color:var(--roxo);text-underline-offset:4px}
+.busca{margin:0 0 28px;max-width:520px}
+.busca input{width:100%;font:16px "Archivo",system-ui,sans-serif;padding:12px 14px;border:1px solid var(--linha);border-radius:8px;background:#fff;color:var(--tinta)}
+.busca input:focus-visible{outline:3px solid var(--azul);outline-offset:1px}
+.busca label{display:block;margin-bottom:8px;color:var(--cinza)}
+.indice{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 40px;font-size:14px;color:var(--cinza)}
+.indice a{color:var(--cinza);text-underline-offset:3px}.indice a:hover{color:var(--roxo)}

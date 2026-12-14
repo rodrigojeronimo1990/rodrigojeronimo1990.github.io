@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clipping · Seguro viagem, turismo e aviação · Rodrigo Jeronimo</title>
-<meta name="description" content="Clipping a cada três dias com as notícias de seguro viagem, turismo, aviação, economia e política que mexem com o preço e o risco da viagem.">
+<meta name="description" content="Clipping toda segunda, quarta e sexta com as notícias de seguro viagem, turismo, aviação, economia e política que afetam a viagem.">
 <meta name="theme-color" content="#3a1f4d">
 <link rel="canonical" href="https://rodrigojeronimo.com.br/clipping/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Clipping · Rodrigo Jeronimo">
-<meta property="og:description" content="Seguro viagem, turismo e aviação: o que mexeu com o mercado, a cada três dias.">
+<meta property="og:title" content="Clipping · Seguro viagem, turismo e aviação · Rodrigo Jeronimo">
+<meta property="og:description" content="Clipping toda segunda, quarta e sexta com as notícias de seguro viagem, turismo, aviação, economia e política que afetam a viagem.">
 <meta property="og:url" content="https://rodrigojeronimo.com.br/clipping/">
 <meta property="og:image" content="https://rodrigojeronimo.com.br/marca/icone-512.png">
 <link rel="icon" href="../marca/favicon.svg" type="image/svg+xml">
@@ -19,55 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Newsreader:ital,opsz,wght@1,6..72,400..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../blog/blog.css">
-<style>
-/* Clipping: complementa blog.css */
-.serie h1{max-width:15ch}
-.legenda{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
-.chip.seg i{background:var(--coral)} .chip.avi i{background:var(--azul-claro)}
-.chip.tur i{background:var(--lilas)} .chip.eco i{background:#e9d8a6}
-
-.filtros{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 34px}
-.filtros button{font:600 14px/1 "Archivo",system-ui,sans-serif;color:var(--cinza);background:#fff;border:1px solid var(--linha);border-radius:999px;padding:0 16px;min-height:40px;cursor:pointer}
-.filtros button:hover{color:var(--roxo);border-color:var(--roxo)}
-.filtros button[aria-pressed=true]{background:var(--roxo);border-color:var(--roxo);color:#fff}
-.filtros button:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
-
-.edicao{margin:0 0 72px}
-.edicao>header{display:grid;grid-template-columns:120px 1fr;gap:28px;align-items:end;padding-bottom:14px;border-bottom:2px solid var(--roxo)}
-.edicao .dia{font-size:52px;font-weight:800;font-stretch:88%;letter-spacing:-.02em;line-height:1;color:var(--azul)}
-.edicao .dia small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.12em;color:var(--cinza);margin-bottom:6px;font-stretch:100%}
-.edicao h2{margin:0;font-size:clamp(24px,2.6vw,30px);color:var(--roxo)}
-.edicao h2+p{margin:4px 0 0;color:var(--cinza);font-size:15px}
-
-.noticias{list-style:none;margin:0;padding:0}
-.noticias li{display:grid;grid-template-columns:120px 1fr 150px;gap:28px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--linha)}
-.noticias .tema{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cinza);display:flex;align-items:center;gap:8px}
-.noticias .tema i{width:9px;height:9px;border-radius:2px;flex:none}
-.t-seg i{background:var(--vinho)} .t-avi i{background:var(--azul)} .t-tur i{background:var(--roxo)} .t-eco i{background:#9a7a1f}
-.noticias h3{margin:0;font-size:clamp(20px,2.1vw,25px);line-height:1.18}
-.noticias h3 a{text-decoration:none;color:var(--tinta)}
-.noticias h3 a:hover{color:var(--roxo);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.noticias p{margin:8px 0 0;color:var(--cinza);max-width:66ch;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.noticias .fonte{text-align:right;color:var(--cinza);font-size:14px;font-weight:600}
-.noticias .fonte span{display:block;font-weight:400}
-.vazio{color:var(--cinza);padding:24px 0}
-
-.nota{margin-top:8px;padding:22px 24px;border:1px solid var(--linha);border-left:4px solid var(--azul);border-radius:0 8px 8px 0;background:#fff;font-size:15.5px;color:var(--texto);max-width:760px}
-.nota b{color:var(--roxo)}
-
-@media (max-width:900px){
-  .edicao>header{grid-template-columns:84px 1fr;gap:20px}
-  .edicao .dia{font-size:40px}
-  .noticias li{grid-template-columns:84px 1fr;gap:6px 20px}
-  .noticias .fonte{grid-column:2;text-align:left}
-  .noticias .fonte span{display:inline;margin-left:8px}
-}
-@media (max-width:640px){
-  .noticias li{grid-template-columns:1fr}
-  .noticias .fonte{grid-column:1}
-  .edicao>header{grid-template-columns:1fr;gap:8px}
-}
-</style>
+<link rel="stylesheet" href="../clipping/clipping.css">
 </head>
 <body>
 <header class="topo">
@@ -77,7 +29,7 @@
       <ul>
         <li class="opc"><a href="../">Início</a></li>
         <li><a href="../blog/">Blog</a></li>
-        <li><a href="./" aria-current="page">Clipping</a></li>
+        <li><a href="../clipping/" aria-current="page">Clipping</a></li>
         <li class="opc"><a href="../#contato">Contato</a></li>
       </ul>
     </nav>
@@ -94,9 +46,9 @@
       </svg>
     </div>
     <div class="wrap">
-      <span class="rotulo">Clipping · a cada três dias</span>
+      <span class="rotulo">Clipping · segundas, quartas e sextas</span>
       <h1 class="cond">O que mexeu com o turismo e o seguro viagem. <span class="voz">Em três linhas.</span></h1>
-      <p>As notícias de seguro viagem, turismo e aviação, e as de economia e política que mudam o preço ou o risco da viagem. Título, resumo e o link para a matéria original.</p>
+      <p>As notícias de seguro viagem, turismo e aviação, e as de economia e política que afetam a viagem. Título, resumo e o link para a matéria original.</p>
       <div class="legenda"><span class="chip seg"><i></i>Seguro viagem</span><span class="chip avi"><i></i>Aviação</span><span class="chip tur"><i></i>Turismo</span><span class="chip eco"><i></i>Economia e política</span></div>
     </div>
   </section>
@@ -111,7 +63,6 @@
         <button type="button" data-f="eco" aria-pressed="false">Economia e política</button>
       </div>
 
-      <!-- NOVAS EDIÇÕES ENTRAM AQUI, ACIMA DA MAIS RECENTE -->
       <article class="edicao" id="e-2026-12-14">
         <header>
           <span class="dia tab"><small>Edição</small>14/12</span>
@@ -121,31 +72,31 @@
           <li data-t="seg">
             <span class="tema t-seg"><i></i>Seguro viagem</span>
             <div><h3><a href="https://cqcs.com.br/noticia/policia-investiga-golpe-do-seguro-viagem-que-usava-documentos-medicos-falsos-para-obter-reembolsos-milionarios" rel="noopener" target="_blank">Polícia investiga golpe do seguro-viagem que usava documentos médicos falsos para obter reembolsos milionários</a></h3>
-            <p>A Polícia Civil de SP apura um grupo de 29 suspeitos que usou laudos de hospitais de 12 países para receber mais de R$ 1 milhão por atendimentos que nunca ocorreram. Outras duas seguradoras somam mais de R$ 3 milhões em fraudes parecidas.</p></div>
+            <p>A Polícia Civil de SP apura um grupo de 29 suspeitos que usou laudos atribuídos a hospitais de 12 países para receber mais de R$ 1 milhão por atendimentos que nunca ocorreram. Outras duas seguradoras registraram fraudes semelhantes que somam mais de R$ 3 milhões.</p></div>
             <span class="fonte">CQCS<span>14/12/2026</span></span>
           </li>
           <li data-t="avi">
             <span class="tema t-avi"><i></i>Aviação</span>
             <div><h3><a href="https://tvsimbrasil.com.br/brasil/viagem-gastronomia/noticia/2026/12/13/passagem-aerea-sobe-238-gol-corta-17-rotas" rel="noopener" target="_blank">Passagem aérea sobe 23,8% e Gol vai cortar 17 rotas em 2027</a></h3>
-            <p>Com querosene cerca de 85% mais caro e dólar alto, a passagem subiu 23,8% em 12 meses até outubro, segundo o IBGE. Bilhetes de até R$ 500 caíram de quase metade para um terço das vendas, e a Gol deixa 17 rotas em fevereiro.</p></div>
+            <p>Segundo o IBGE, a passagem aérea ficou 23,8% mais cara em outubro, na comparação com um ano antes, com querosene e dólar em alta. Bilhetes de até R$ 500 caíram de quase metade para um terço das vendas, e a Gol deixa de operar 17 rotas a partir de fevereiro.</p></div>
             <span class="fonte">TV Sim Brasil<span>13/12/2026</span></span>
           </li>
           <li data-t="avi">
             <span class="tema t-avi"><i></i>Aviação</span>
             <div><h3><a href="https://www.panrotas.com.br/aviacao/empresas/2026/12/tripulantes-rejeitam-proposta-da-easyjet-e-anunciam-greve-no-reveillon_234454.html" rel="noopener" target="_blank">Tripulantes rejeitam proposta da easyJet e anunciam greve no Réveillon</a></h3>
-            <p>Quase 90% dos tripulantes que votaram rejeitaram a proposta da companhia, e a paralisação cai no pico de viagens de fim de ano na Europa. Atrasos e cancelamentos tendem a pressionar coberturas de bagagem e cancelamento.</p></div>
+            <p>Quase 90% dos tripulantes que votaram em assembleia rejeitaram a proposta da companhia e anunciaram greve durante o Réveillon.</p></div>
             <span class="fonte">PANROTAS<span>11/12/2026</span></span>
           </li>
           <li data-t="eco">
             <span class="tema t-eco"><i></i>Economia e política</span>
             <div><h3><a href="https://www.panrotas.com.br/aviacao/eventos/2026/12/como-um-possivel-shutdown-do-governo-dos-eua-pode-afetar-as-viagens-de-fim-de-ano_234444.html" rel="noopener" target="_blank">Como um possível shutdown do governo dos EUA pode afetar as viagens de fim de ano?</a></h3>
-            <p>Uma nova paralisação do governo americano afetaria aeroportos e o setor de hospedagem justamente na alta temporada. Os EUA estão entre os principais destinos de quem compra seguro viagem no Brasil.</p></div>
+            <p>A matéria analisa os efeitos de uma nova paralisação do governo americano sobre as viagens de fim de ano, com impacto direto no setor de hospedagem.</p></div>
             <span class="fonte">PANROTAS<span>11/12/2026</span></span>
           </li>
           <li data-t="tur">
             <span class="tema t-tur"><i></i>Turismo</span>
             <div><h3><a href="https://www.panrotas.com.br/mercado/pesquisas-e-estatisticas/2026/12/turismo-bate-recorde-e-atinge-r-2193-bilhoes-em-faturamento-ate-setembro_234463.html" rel="noopener" target="_blank">Turismo bate recorde e atinge R$ 219,3 bilhões em faturamento até setembro</a></h3>
-            <p>A receita acumulada de janeiro a setembro é a maior da série. Mais faturamento no setor significa mais viagens vendidas e mais base para o seguro viagem distribuído por agências.</p></div>
+            <p>A receita acumulada do setor de turismo de janeiro a setembro chegou a R$ 219,3 bilhões, recorde para o período.</p></div>
             <span class="fonte">PANROTAS<span>11/12/2026</span></span>
           </li>
           <li data-t="tur">
@@ -157,25 +108,25 @@
           <li data-t="avi">
             <span class="tema t-avi"><i></i>Aviação</span>
             <div><h3><a href="https://www.panrotas.com.br/aviacao/novas-rotas/2026/12/voos-entre-recife-e-ilha-do-sal-em-cabo-verde-comecam-neste-sabado-12_234459.html" rel="noopener" target="_blank">Voos entre Recife e Ilha do Sal, em Cabo Verde, começam neste sábado (12)</a></h3>
-            <p>A Cabo Verde Airlines opera uma frequência semanal até março de 2027. É mais uma ligação direta do Nordeste com a África e uma porta de conexão para a Europa.</p></div>
+            <p>A Cabo Verde Airlines opera a nova rota com uma frequência semanal até março de 2027.</p></div>
             <span class="fonte">PANROTAS<span>11/12/2026</span></span>
           </li>
           <li data-t="eco">
             <span class="tema t-eco"><i></i>Economia e política</span>
             <div><h3><a href="https://acritica.net/noticias/petrobras-reajusta-querosene-de-aviacao-em-08-e-alta-acumulada-chega-a-877/" rel="noopener" target="_blank">Petrobras reajusta querosene de aviação em 0,8% e alta acumulada chega a 87,7%</a></h3>
-            <p>O litro foi a R$ 6,742 em dezembro. Com a guerra no Oriente Médio, o combustível passou de cerca de 30% para mais de 45% dos custos das aéreas, o que explica boa parte da alta das passagens.</p></div>
+            <p>O litro vendido às distribuidoras passou de R$ 6,690 para R$ 6,742. A alta acumulada desde março, ligada à guerra no Oriente Médio, chega a 87,7%, e o combustível já passa de 45% das despesas operacionais das aéreas.</p></div>
             <span class="fonte">A Crítica<span>01/12/2026</span></span>
           </li>
           <li data-t="seg">
             <span class="tema t-seg"><i></i>Seguro viagem</span>
             <div><h3><a href="https://cqcs.com.br/noticia/alm-lanca-seguro-inedito-no-brasil-para-agencias-de-viagens" rel="noopener" target="_blank">ALM lança seguro inédito no Brasil para agências de viagens</a></h3>
-            <p>O Agência Protegida, feito com a Affinity Seguro Viagem, cobre a própria agência e não o viajante. O produto se inspira em práticas europeias e na regulação da Susep.</p></div>
+            <p>O Agência Protegida, desenvolvido com a Affinity Seguro Viagem, cobre a própria agência de turismo, e não o viajante. Segundo a seguradora, é o primeiro produto do tipo no país.</p></div>
             <span class="fonte">CQCS<span>01/12/2026</span></span>
           </li>
         </ul>
       </article>
 
-      <p class="nota"><b>Como funciona.</b> Uma edição nova a cada três dias, sempre no topo. A fonte principal é a PANROTAS, com notícias de outros veículos quando o assunto pede. Os resumos são meus; a matéria completa está no link.</p>
+      <p class="nota"><b>Como funciona.</b> Uma edição nova toda segunda, quarta e sexta, sempre no topo. A fonte principal é a PANROTAS, com notícias de outros veículos quando o assunto pede. Aqui ficam os últimos 90 dias.<br><a class="arq" href="arquivo/">Ver todas as edições no Arquivo</a></p>
     </div>
   </section>
 </main>
@@ -183,24 +134,29 @@
 <footer>
   <div class="wrap">
     <img src="../marca/rj-assinatura-escuro.svg" alt="Rodrigo Jeronimo" width="145" height="36">
-    <span>© 2026 Rodrigo Jeronimo · São Paulo, Brasil · <a href="../blog/">Blog</a> · <a href="../marca/">Manual da marca</a></span>
+    <span>© 2026 Rodrigo Jeronimo · São Paulo, Brasil · <a href="../blog/">Blog</a> · <a href="../clipping/arquivo/">Arquivo do Clipping</a> · <a href="../marca/">Manual da marca</a></span>
   </div>
 </footer>
 <script>
 {
-  const box=document.querySelector('.filtros');
-  const bts=[...box.querySelectorAll('button')];
-  const eds=[...document.querySelectorAll('.edicao')];
+  const box=document.querySelector('.filtros'), q=document.getElementById('q');
+  const bts=[...box.querySelectorAll('button')], eds=[...document.querySelectorAll('.edicao')];
+  const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  let f='';
   box.hidden=false;
-  const aplica=f=>{
+  const aplica=()=>{
+    const termos=q?norm(q.value).split(/\s+/).filter(Boolean):[];
     bts.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===f)));
     eds.forEach(ed=>{
+      const lis=ed.querySelectorAll('.noticias li');
+      if(!lis.length){ed.hidden=!!(f||termos.length);return;}
       let n=0;
-      ed.querySelectorAll('.noticias li').forEach(li=>{const ok=!f||li.dataset.t===f;li.hidden=!ok;if(ok)n++;});
+      lis.forEach(li=>{const txt=norm(li.textContent);const ok=(!f||li.dataset.t===f)&&termos.every(t=>txt.includes(t));li.hidden=!ok;if(ok)n++;});
       ed.hidden=!n;
     });
   };
-  bts.forEach(b=>b.addEventListener('click',()=>aplica(b.dataset.f)));
+  bts.forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;aplica();}));
+  if(q){q.closest('.busca').hidden=false;q.addEventListener('input',aplica);}
 }
 </script>
 </body>
