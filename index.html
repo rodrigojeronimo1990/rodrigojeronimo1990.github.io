@@ -35,13 +35,24 @@ a{color:inherit}
 .tab{font-variant-numeric:tabular-nums lining-nums}
 .rotulo{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 
-/* topo */
-.topo{background:var(--papel);border-bottom:1px solid var(--linha)}
+/* topo (fixo, com menu Sobre) */
+.topo{position:sticky;top:0;z-index:50;background:var(--papel);border-bottom:1px solid var(--linha);transition:box-shadow .2s}
+.topo.rolou{box-shadow:0 6px 18px -12px rgba(24,20,31,.35)}
 .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
 .topo .marca img{display:block;height:44px;width:auto}
-.topo ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
-.topo ul a{text-decoration:none;font-weight:600;font-size:15px;color:var(--cinza);padding:12px 0;display:inline-block}
-.topo ul a:hover{color:var(--roxo)}
+.topo ul.nav{display:flex;align-items:center;gap:28px;list-style:none;margin:0;padding:0}
+.topo ul.nav>li>a,.sobre-btn{text-decoration:none;font:600 15px/1.6 "Archivo",system-ui,sans-serif;color:var(--cinza);padding:12px 0;display:inline-flex;align-items:center;gap:6px;background:none;border:0;cursor:pointer}
+.topo ul.nav>li>a:hover,.sobre-btn:hover,.sobre-btn[aria-expanded="true"]{color:var(--roxo)}
+.sobre{position:relative}
+.sobre-btn svg{width:10px;height:10px;transition:transform .2s}
+.sobre-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.sobre-menu{position:absolute;top:calc(100% + 8px);left:-18px;min-width:240px;margin:0;padding:8px;list-style:none;background:#fff;border:1px solid var(--linha);border-radius:12px;box-shadow:0 18px 40px -18px rgba(24,20,31,.35);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s}
+.sobre-menu.aberto{opacity:1;visibility:visible;transform:none}
+.sobre-menu a{display:flex;align-items:baseline;gap:12px;padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;color:var(--tinta)}
+.sobre-menu a span{font-size:12px;font-weight:700;color:var(--cinza);font-variant-numeric:tabular-nums lining-nums;letter-spacing:.06em}
+.sobre-menu a:hover,.sobre-menu a:focus-visible{background:var(--papel);color:var(--roxo)}
+.sobre-menu a:hover span{color:var(--vinho)}
+section[id]{scroll-margin-top:76px}
 
 /* abertura */
 .abertura{background:var(--roxo);color:#fff;position:relative;overflow:hidden}
@@ -127,10 +138,23 @@ footer img{height:36px;width:auto;display:block}
   .geo svg{opacity:.45;right:-180px}
 }
 @media (max-width:640px){
-  .topo ul li:not(.blog){display:none}
+  .topo ul.nav{gap:16px}
+  .topo .wrap{padding:0 20px}
+  .topo .marca img{height:34px}
+  .topo .wrap{min-height:64px}
+  section[id]{scroll-margin-top:64px}
+  .sobre-menu{position:fixed;top:64px;left:16px;right:16px;min-width:0}
   section{padding:68px 0}
   .abertura .wrap{padding-top:64px;padding-bottom:72px}
   .linha>li{grid-template-columns:1fr;gap:6px}
+}
+@media (max-width:375px){
+  .topo .marca img{height:28px}
+  .topo ul.nav{gap:12px}
+}
+@media (max-width:340px){
+  .topo .wrap{padding:0 14px}
+  .topo ul.nav>li>a,.sobre-btn{font-size:14px}
 }
 </style>
 </head>
@@ -139,13 +163,18 @@ footer img{height:36px;width:auto;display:block}
   <div class="wrap">
     <a class="marca" href="#" aria-label="Rodrigo Jeronimo, início"><img src="marca/rj-assinatura-claro.svg" alt="Rodrigo Jeronimo" width="177" height="44"></a>
     <nav aria-label="Principal">
-      <ul>
-        <li><a href="#resultados">Resultados</a></li>
-        <li><a href="#atuacao">Atuação</a></li>
-        <li><a href="#trajetoria">Trajetória</a></li>
-        <li class="blog"><a href="blog/">Blog</a></li>
-        <li class="blog"><a href="clipping/">Clipping</a></li>
-        <li><a href="#contato">Contato</a></li>
+      <ul class="nav">
+        <li class="sobre">
+          <button class="sobre-btn" type="button" aria-expanded="false" aria-controls="sobre-menu">Sobre <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="sobre-menu" id="sobre-menu">
+            <li><a href="#resultados"><span>01</span>Resultados</a></li>
+            <li><a href="#atuacao"><span>02</span>Atuação</a></li>
+            <li><a href="#trajetoria"><span>03</span>Trajetória</a></li>
+            <li><a href="#contato"><span>04</span>Contato</a></li>
+          </ul>
+        </li>
+        <li><a href="blog/">Blog</a></li>
+        <li><a href="clipping/">Clipping</a></li>
       </ul>
     </nav>
   </div>
@@ -266,6 +295,18 @@ footer img{height:36px;width:auto;display:block}
     <span>© <span id="y">2026</span> Rodrigo Jeronimo · São Paulo, Brasil · <a href="blog/">Blog</a> · <a href="clipping/">Clipping</a> · <a href="marca/">Manual da marca</a></span>
   </div>
 </footer>
-<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+(function(){
+  var topo=document.querySelector('.topo'),btn=document.querySelector('.sobre-btn'),menu=document.getElementById('sobre-menu');
+  function abrir(v){btn.setAttribute('aria-expanded',v);menu.classList.toggle('aberto',v)}
+  btn.addEventListener('click',function(e){e.stopPropagation();abrir(btn.getAttribute('aria-expanded')!=='true')});
+  menu.addEventListener('click',function(e){if(e.target.closest('a'))abrir(false)});
+  document.addEventListener('click',function(e){if(!e.target.closest('.sobre'))abrir(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){abrir(false);btn.focus()}});
+  function sombra(){topo.classList.toggle('rolou',window.scrollY>4)}
+  window.addEventListener('scroll',sombra,{passive:true});sombra();
+})();
+</script>
 </body>
 </html>

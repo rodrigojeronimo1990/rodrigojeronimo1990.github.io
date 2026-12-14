@@ -16,7 +16,7 @@ a{color:inherit}
 .azul{color:var(--azul)} .vinho{color:var(--vinho)}
 
 /* topo */
-.topo{background:var(--papel);border-bottom:1px solid var(--linha)}
+.topo{position:sticky;top:0;z-index:50;background:var(--papel);border-bottom:1px solid var(--linha)}
 .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
 .topo .marca img{display:block;height:44px;width:auto}
 .topo ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
