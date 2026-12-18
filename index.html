@@ -46,12 +46,11 @@ a{color:inherit}
 .sobre{position:relative}
 .sobre-btn svg{width:10px;height:10px;transition:transform .2s}
 .sobre-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
-.sobre-menu{position:absolute;top:calc(100% + 8px);left:-18px;min-width:240px;margin:0;padding:8px;list-style:none;background:#fff;border:1px solid var(--linha);border-radius:12px;box-shadow:0 18px 40px -18px rgba(24,20,31,.35);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s}
+.sobre-menu{position:absolute;top:calc(100% + 8px);left:-18px;min-width:200px;margin:0;padding:8px;list-style:none;background:#fff;border:1px solid var(--linha);border-radius:12px;box-shadow:0 18px 40px -18px rgba(24,20,31,.35);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s}
+.sobre-menu::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
 .sobre-menu.aberto{opacity:1;visibility:visible;transform:none}
-.sobre-menu a{display:flex;align-items:baseline;gap:12px;padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;color:var(--tinta)}
-.sobre-menu a span{font-size:12px;font-weight:700;color:var(--cinza);font-variant-numeric:tabular-nums lining-nums;letter-spacing:.06em}
+.sobre-menu a{display:block;padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;color:var(--tinta)}
 .sobre-menu a:hover,.sobre-menu a:focus-visible{background:var(--papel);color:var(--roxo)}
-.sobre-menu a:hover span{color:var(--vinho)}
 section[id]{scroll-margin-top:76px}
 
 .topo .rota a{display:inline-flex;align-items:center;gap:6px}
@@ -170,10 +169,10 @@ footer img{height:36px;width:auto;display:block}
         <li class="sobre">
           <button class="sobre-btn" type="button" aria-expanded="false" aria-controls="sobre-menu">Sobre <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <ul class="sobre-menu" id="sobre-menu">
-            <li><a href="#resultados"><span>01</span>Resultados</a></li>
-            <li><a href="#atuacao"><span>02</span>Atuação</a></li>
-            <li><a href="#trajetoria"><span>03</span>Trajetória</a></li>
-            <li><a href="#contato"><span>04</span>Contato</a></li>
+            <li><a href="#resultados">Resultados</a></li>
+            <li><a href="#atuacao">Atuação</a></li>
+            <li><a href="#trajetoria">Trajetória</a></li>
+            <li><a href="#contato">Contato</a></li>
           </ul>
         </li>
         <li><a href="blog/">Blog</a></li>
@@ -304,7 +303,10 @@ document.getElementById('y').textContent=new Date().getFullYear();
 (function(){
   var topo=document.querySelector('.topo'),btn=document.querySelector('.sobre-btn'),menu=document.getElementById('sobre-menu');
   function abrir(v){btn.setAttribute('aria-expanded',v);menu.classList.toggle('aberto',v)}
-  btn.addEventListener('click',function(e){e.stopPropagation();abrir(btn.getAttribute('aria-expanded')!=='true')});
+  var sobre=btn.closest('.sobre'),hover=window.matchMedia('(hover:hover) and (pointer:fine)'),t;
+  sobre.addEventListener('mouseenter',function(){if(hover.matches){clearTimeout(t);abrir(true)}});
+  sobre.addEventListener('mouseleave',function(){if(hover.matches){t=setTimeout(function(){abrir(false)},180)}});
+  btn.addEventListener('click',function(e){e.stopPropagation();abrir(hover.matches?true:btn.getAttribute('aria-expanded')!=='true')});
   menu.addEventListener('click',function(e){if(e.target.closest('a'))abrir(false)});
   document.addEventListener('click',function(e){if(!e.target.closest('.sobre'))abrir(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){abrir(false);btn.focus()}});
