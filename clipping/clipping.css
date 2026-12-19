@@ -69,3 +69,17 @@ footer img{height:34px}
   .edicao{padding:4px 20px}
 }
 .noticias .meta span+span::before{content:"·";margin-right:10px;color:var(--cinza);font-weight:400}
+
+/* animações de entrada (mesmo padrão da página inicial) */
+.js .abre h1,.js .abre .quem,.js .filtros,.js .busca,.js .indice,.js .edicao>header,.js .noticias li,.js .vazio,.js .nota{opacity:0;transform:translateY(28px);transition:opacity .6s cubic-bezier(.4,0,.2,1),transform .6s cubic-bezier(.4,0,.2,1);transition-delay:var(--d,0s)}
+.js .noticias li{transform:translateY(18px)}
+.js .in{opacity:1!important;transform:none!important}
+.js .abre .quem{--d:.18s}
+.edicao{transition:box-shadow .25s,border-color .25s}
+.edicao:hover{border-color:#d9d1e0;box-shadow:0 18px 40px -28px rgba(24,20,31,.35)}
+.noticias h3 a{background:linear-gradient(var(--vinho),var(--vinho)) 0 100%/0 1.5px no-repeat;transition:background-size .3s,color .2s}
+.noticias h3 a:hover{text-decoration:none;background-size:100% 1.5px}
+@media (prefers-reduced-motion:reduce){
+  .js .abre h1,.js .abre .quem,.js .filtros,.js .busca,.js .indice,.js .edicao>header,.js .noticias li,.js .vazio,.js .nota{opacity:1;transform:none;transition:none}
+  .noticias h3 a{transition:none}
+}

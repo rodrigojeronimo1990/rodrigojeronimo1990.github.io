@@ -20,6 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Newsreader:ital,opsz,wght@1,6..72,400..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../blog/blog.css">
 <link rel="stylesheet" href="../clipping/clipping.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <header class="topo">
@@ -271,6 +272,32 @@
   };
   bts.forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;aplica();}));
   if(q){q.closest('.busca').hidden=false;q.addEventListener('input',aplica);}
+
+  /* animações de entrada, no padrão da página inicial */
+  const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const alvos=document.querySelectorAll('.abre h1,.abre .quem,.filtros,.busca,.indice,.edicao>header,.noticias li,.vazio,.nota');
+  if(calmo||!('IntersectionObserver' in window)){alvos.forEach(e=>e.classList.add('in'));}
+  else{
+    let fila=0,zera;
+    const io=new IntersectionObserver(es=>{es.forEach(en=>{
+      if(!en.isIntersecting)return;
+      const e=en.target;
+      e.style.setProperty('--d',Math.min(fila++,5)*0.08+'s');
+      clearTimeout(zera);zera=setTimeout(()=>{fila=0},120);
+      e.classList.add('in');io.unobserve(e);
+    })},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+    alvos.forEach(e=>io.observe(e));
+    /* contagem do número de notícias de cada edição */
+    const conta=el=>{const m=el.textContent.match(/(\d+) not/);if(!m)return;const txt=el.textContent,alvo=+m[1];let t0;
+      const passo=t=>{t0=t0||t;const k=Math.min((t-t0)/900,1),v=Math.round(alvo*(1-Math.pow(1-k,3)));
+        el.textContent=txt.replace(m[0],v+' not');if(k<1)requestAnimationFrame(passo);else el.textContent=txt};
+      requestAnimationFrame(passo)};
+    const io2=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){conta(en.target);io2.unobserve(en.target)}})},{threshold:1});
+    document.querySelectorAll('.edicao>header p').forEach(p=>io2.observe(p));
+  }
+  /* ao filtrar, as notícias que ficam aparecem de novo em cascata suave */
+  bts.forEach(b=>b.addEventListener('click',()=>{if(calmo)return;let i=0;
+    document.querySelectorAll('.noticias li:not([hidden])').forEach(li=>{li.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:350,delay:Math.min(i++,8)*40,easing:'cubic-bezier(.4,0,.2,1)',fill:'backwards'})});}));
 }
 </script>
 </body>
