@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rodrigo Jeronimo</title>
 <meta name="description" content="Rodrigo Jeronimo: precificação e revenue management no turismo: pacotes, terrestre, seguro viagem e assistência. São Paulo.">
@@ -165,6 +166,15 @@ footer img{height:34px;width:auto;display:block}
   .topo .wrap{padding:0 14px}
   .topo ul.nav>li>a,.sobre-btn{font-size:14px}
 }
+
+/* animações de entrada (referência: heroseguros.com.br) */
+.js .abertura h1,.js .abertura .quem,.js .cab>*,.js .livro li,.js .frente,.js .lado,.js .linha>li,.js .contato .wrap>*{opacity:0;transform:translateY(28px);transition:opacity .6s cubic-bezier(.4,0,.2,1),transform .6s cubic-bezier(.4,0,.2,1);transition-delay:var(--d,0s)}
+.js .in{opacity:1!important;transform:none!important}
+.js .abertura .quem{--d:.18s}
+.js .cab>*+*{--d:.12s}
+@media (prefers-reduced-motion:reduce){
+  .js .abertura h1,.js .abertura .quem,.js .cab>*,.js .livro li,.js .frente,.js .lado,.js .linha>li,.js .contato .wrap>*{opacity:1;transform:none;transition:none}
+}
 </style>
 </head>
 <body>
@@ -313,6 +323,25 @@ document.getElementById('y').textContent=new Date().getFullYear();
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){abrir(false);btn.focus()}});
   function sombra(){topo.classList.toggle('rolou',window.scrollY>4)}
   window.addEventListener('scroll',sombra,{passive:true});sombra();
+})();
+</script>
+<script>
+(function(){
+  var calmo=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.livro li,.frente').forEach(function(e,i,l){e.style.setProperty('--d',(Array.prototype.indexOf.call(e.parentNode.children,e)%3)*0.09+'s')});
+  function conta(el){
+    var txt=el.textContent,m=txt.match(/[\d.,]+/);if(!m||calmo)return;
+    var bruto=m[0],dec=(bruto.split(',')[1]||'').length,alvo=parseFloat(bruto.replace(/\./g,'').replace(',','.'));
+    var t0=null,dur=1300;el.style.minWidth=el.offsetWidth+'px';
+    function passo(t){t0=t0||t;var k=Math.min((t-t0)/dur,1),e=1-Math.pow(1-k,3);
+      var v=(alvo*e).toLocaleString('pt-BR',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+      el.textContent=txt.replace(bruto,v);if(k<1)requestAnimationFrame(passo);else el.textContent=txt}
+    requestAnimationFrame(passo);
+  }
+  var alvos=document.querySelectorAll('.abertura h1,.abertura .quem,.cab>*,.livro li,.frente,.lado,.linha>li,.contato .wrap>*');
+  if(!('IntersectionObserver' in window)){alvos.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;var e=en.target;e.classList.add('in');var n=e.querySelector&&e.querySelector('.n');if(n&&e.matches('.livro li'))setTimeout(function(){conta(n)},parseFloat(getComputedStyle(e).getPropertyValue('--d'))*1000||0);io.unobserve(e)})},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+  alvos.forEach(function(e){io.observe(e)});
 })();
 </script>
 </body>
