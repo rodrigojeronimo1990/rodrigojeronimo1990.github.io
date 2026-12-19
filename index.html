@@ -23,11 +23,11 @@
   --roxo:#3a1f4d; --azul:#17375e; --vinho:#8e2f3a;
   --papel:#f4f2f6; --tinta:#18141f; --cinza:#565062;
   --lilas:#d9c8ea; --azul-claro:#a9c6e8; --coral:#f0b4bc;
-  --linha:#ddd6e3;
+  --linha:#e6e1ea; --suave:#f8f7fa;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.6 "Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#fff;color:var(--tinta);font:400 17px/1.6 "Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
 .cond{font-stretch:88%;font-weight:800;letter-spacing:-.02em;line-height:1.02}
@@ -36,7 +36,7 @@ a{color:inherit}
 .rotulo{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 
 /* topo (fixo, com menu Sobre) */
-.topo{position:sticky;top:0;z-index:50;background:var(--papel);border-bottom:1px solid var(--linha);transition:box-shadow .2s}
+.topo{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--linha);transition:box-shadow .2s}
 .topo.rolou{box-shadow:0 6px 18px -12px rgba(24,20,31,.35)}
 .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
 .topo .marca img{display:block;height:44px;width:auto}
@@ -56,33 +56,36 @@ section[id]{scroll-margin-top:76px}
 .topo .viatica a{display:inline-flex;align-items:center;gap:6px}
 .topo .viatica .cad{width:11px;height:13px;opacity:.75}
 
-/* abertura */
-.abertura{background:var(--roxo);color:#fff;position:relative;overflow:hidden}
-.abertura .wrap{position:relative;z-index:1;padding-top:96px;padding-bottom:104px}
-.abertura h1{margin:0;font-size:clamp(44px,7.2vw,92px);max-width:15ch}
+/* abertura (clara) */
+.abertura{background:var(--roxo);color:#fff}
+.abertura .wrap{padding-top:104px;padding-bottom:104px;display:grid;grid-template-columns:1.15fr .85fr;gap:72px;align-items:end}
+.abertura h1{margin:0;font-size:clamp(44px,6.4vw,84px);max-width:13ch;color:#fff}
 .abertura h1 .voz{display:block;color:var(--coral);font-size:1.02em;line-height:1.05;margin-top:4px}
-.abertura .quem{margin-top:44px;max-width:600px}
+.abertura .quem{border-left:1px solid rgba(217,200,234,.3);padding-left:32px}
 .abertura .quem .nome{font-size:22px;font-weight:700;margin:0}
-.abertura .quem .papel{color:var(--azul-claro);margin:2px 0 18px}
-.abertura .quem p.txt{color:#ece6f2;margin:0;font-size:18px}
-.abertura .acao{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
-.botao{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:#fff;color:var(--roxo);font-weight:700;text-decoration:none}
+.abertura .quem .papel{color:var(--azul-claro);font-weight:600;margin:2px 0 18px}
+.abertura .quem p.txt{color:#ece6f2;margin:0;font-size:17px}
+.abertura .acao{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
+.botao{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:8px;background:#fff;color:var(--roxo);font-weight:700;text-decoration:none}
 .botao:hover{background:var(--lilas)}
 .botao svg{width:18px;height:18px}
-.geo{position:absolute;inset:0;pointer-events:none}
-.geo svg{position:absolute;right:-40px;top:0;height:100%;width:auto}
 
 /* resultados */
 section{padding:96px 0}
 .cab{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:end;margin-bottom:48px}
-.cab h2{margin:0;font-size:clamp(34px,4.4vw,54px);color:var(--roxo)}
+.cab h2{margin:0;font-size:clamp(32px,4vw,48px);color:var(--roxo)}
 .cab p{margin:0;color:var(--cinza);font-size:18px}
 .cab p .voz{color:var(--vinho);font-size:21px}
-.livro{border-top:2px solid var(--roxo);margin:0;padding:0;list-style:none}
-.livro li{display:grid;grid-template-columns:200px 1fr 240px;gap:28px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--linha)}
-.livro .n{font-size:44px;color:var(--azul);font-weight:800;font-stretch:88%;letter-spacing:-.02em;line-height:1}
-.livro .d{font-size:18px}
-.livro .f{color:var(--cinza);font-size:14px;font-weight:600;text-align:right}
+#resultados{background:var(--suave);border-bottom:1px solid var(--linha)}
+#resultados .livro{border-color:var(--linha);background:#fff;border-radius:12px;overflow:hidden;border-style:solid;border-width:1px 0 0 1px}
+#resultados .livro .n{color:var(--roxo);font-size:clamp(48px,5vw,68px)}
+#resultados .livro .n::before{content:"";display:block;width:28px;height:4px;border-radius:2px;background:var(--vinho);margin-bottom:18px}
+#resultados .livro .f{color:var(--azul)}
+.livro{display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:0;list-style:none;border-top:1px solid var(--linha);border-left:1px solid var(--linha)}
+.livro li{display:flex;flex-direction:column;gap:10px;padding:30px 28px;border-right:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.livro .n{font-size:48px;color:var(--azul);font-weight:800;font-stretch:88%;letter-spacing:-.02em;line-height:1}
+.livro .d{font-size:17px;flex:1}
+.livro .f{color:var(--cinza);font-size:13.5px;font-weight:600}
 
 /* atuação */
 .atuacao{background:#fff;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
@@ -92,44 +95,43 @@ section{padding:96px 0}
 .frente .k i{width:10px;height:10px;border-radius:2px;display:inline-block}
 .frente.tec .k i{background:var(--azul)}
 .frente.hum .k i{background:var(--vinho)}
-.frente h3{font-size:28px;margin:18px 0 14px;color:var(--roxo)}
+.frente h3{font-size:26px;margin:18px 0 14px;color:var(--roxo)}
 .frente p{margin:0;color:#3b3545}
 .frente .nota{margin-top:18px;color:var(--vinho);font-size:19px;line-height:1.4}
 .legenda{margin-top:28px;color:var(--cinza);font-size:14px}
 
 /* trajetória */
 .traj{display:grid;grid-template-columns:330px 1fr;gap:72px}
-.lado h2{margin:0 0 18px;font-size:clamp(34px,4.4vw,54px);color:var(--roxo)}
+.lado h2{margin:0 0 18px;font-size:clamp(32px,4vw,48px);color:var(--roxo)}
 .lado .intro{color:#3b3545;margin:0 0 36px}
 .lado h3{margin:28px 0 8px;color:var(--cinza)}
 .lado p{margin:0 0 6px;font-size:16px}
 .temas{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:4px;font-size:15px;color:#3b3545}
 .temas span+span::before{content:"·";margin-right:14px;color:var(--lilas);font-weight:700}
-.linha{list-style:none;margin:0;padding:0;border-top:2px solid var(--roxo)}
+.linha{list-style:none;margin:0;padding:0;border-top:1px solid var(--linha)}
 .linha>li{display:grid;grid-template-columns:150px 1fr;gap:28px;padding:26px 0;border-bottom:1px solid var(--linha)}
 .linha .q{color:var(--azul);font-weight:700;font-size:15px;padding-top:4px}
-.linha h3{margin:0;font-size:24px;color:var(--tinta)}
+.linha h3{margin:0;font-size:24px;color:var(--roxo)}
 .linha .em{display:block;color:var(--vinho);font-weight:600;margin:2px 0 10px}
 .linha ul{margin:0;padding-left:18px;color:#3b3545}
 .linha ul li{margin:4px 0}
 .linha ul li::marker{color:var(--lilas)}
 
-/* contato */
+/* contato (claro) */
 .contato{background:var(--roxo);color:#fff}
 .contato .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:center}
-.contato h2{margin:0;font-size:clamp(36px,5vw,62px)}
+.contato h2{margin:0;font-size:clamp(34px,4.6vw,56px);color:#fff}
 .contato h2 .voz{display:block;color:var(--coral);font-size:1.02em}
 .contato p{color:#ece6f2;font-size:18px;margin:20px 0 0;max-width:560px}
-.cartao{border:1px solid rgba(217,200,234,.35);border-radius:14px;padding:28px}
-.cartao .rotulo{color:var(--lilas)}
-.cartao a.lk{display:block;margin-top:10px;font-size:20px;font-weight:700;text-decoration:none;word-break:break-word}
-.cartao a.lk:hover{color:var(--coral)}
-.cartao .botao{margin-top:22px}
+.cartao{background:#fff;color:var(--tinta);border:0;border-radius:12px;padding:28px}
+.cartao .rotulo{color:var(--cinza)}
+.cartao a.lk{display:block;margin-top:10px;font-size:20px;font-weight:700;color:var(--roxo);text-decoration:none;word-break:break-word}
+.cartao a.lk:hover{color:var(--vinho)}
 
-footer{background:var(--tinta);color:#cfc6d9;padding:36px 0;font-size:14px}
+footer{background:#fff;color:var(--cinza);padding:28px 0;font-size:14px;border-top:1px solid var(--linha)}
 footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-footer a{color:#cfc6d9;text-underline-offset:3px}footer a:hover{color:#fff}
-footer img{height:36px;width:auto;display:block}
+footer a{color:var(--cinza);text-underline-offset:3px}footer a:hover{color:var(--roxo)}
+footer img{height:34px;width:auto;display:block}
 
 @media (max-width:900px){
   .cab,.traj,.contato .wrap{grid-template-columns:1fr;gap:28px}
@@ -137,7 +139,9 @@ footer img{height:36px;width:auto;display:block}
   .frente{border-right:0;border-top:1px solid var(--linha);padding:28px 0}
   .livro li{grid-template-columns:1fr;gap:6px}
   .livro .f{text-align:left}
-  .geo svg{opacity:.45;right:-180px}
+  .abertura .wrap{grid-template-columns:1fr;gap:36px}
+  .abertura .quem{border-left:0;padding-left:0;border-top:1px solid rgba(217,200,234,.3);padding-top:28px}
+  .livro{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:640px){
   .topo ul.nav{gap:16px}
@@ -149,6 +153,9 @@ footer img{height:36px;width:auto;display:block}
   section{padding:68px 0}
   .abertura .wrap{padding-top:64px;padding-bottom:72px}
   .linha>li{grid-template-columns:1fr;gap:6px}
+  .livro{grid-template-columns:1fr}
+  .livro li{padding:24px 4px;border-right:0}
+  .livro{border-left:0}
 }
 @media (max-width:375px){
   .topo .marca img{height:28px}
@@ -184,12 +191,6 @@ footer img{height:36px;width:auto;display:block}
 </header>
 
 <div class="abertura">
-  <div class="geo" aria-hidden="true">
-    <svg viewBox="0 0 640 640" preserveAspectRatio="xMaxYMid slice">
-      <polygon points="300,0 470,0 260,640 90,640" fill="#17375e" transform="rotate(4 320 320)"/>
-      <path d="M330 660 C 400 470, 520 360, 700 330" fill="none" stroke="#8e2f3a" stroke-width="64"/>
-    </svg>
-  </div>
   <div class="wrap">
     <h1 class="cond">Preço é decisão <span style="white-space:nowrap">de risco.</span> <span class="voz">E de gente.</span></h1>
     <div class="quem">
@@ -250,7 +251,7 @@ footer img{height:36px;width:auto;display:block}
     </div>
   </section>
 
-  <section id="trajetoria">
+  <section id="trajetoria" style="background:var(--suave)">
     <div class="wrap traj">
       <div class="lado">
         <h2 class="cond">Trajetória</h2>
@@ -294,7 +295,7 @@ footer img{height:36px;width:auto;display:block}
 
 <footer>
   <div class="wrap">
-    <img src="marca/rj-assinatura-escuro.svg" alt="Rodrigo Jeronimo" width="145" height="36">
+    <img src="marca/rj-assinatura-claro.svg" alt="Rodrigo Jeronimo" width="137" height="34">
     <span>© <span id="y">2026</span> Rodrigo Jeronimo · São Paulo, Brasil · <a href="blog/">Blog</a> · <a href="clipping/">Clipping</a> · <a href="marca/">Manual da marca</a></span>
   </div>
 </footer>
