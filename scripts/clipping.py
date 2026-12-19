@@ -31,10 +31,9 @@ def br(d):
 def noticia(n):
     t = n["tema"]
     return f"""          <li data-t="{t}">
-            <span class="tema t-{t}"><i></i>{TEMAS[t]}</span>
-            <div><h3><a href="{escape(n['url'])}" rel="noopener" target="_blank">{escape(n['titulo'])}</a></h3>
-            <p>{escape(n['resumo'])}</p></div>
-            <span class="fonte">{escape(n['fonte'])}<span>{br(n['data'])}</span></span>
+            <div class="meta"><span class="tema t-{t}"><i></i>{TEMAS[t]}</span><span class="fonte">{escape(n['fonte'])} · {br(n['data'])}</span></div>
+            <h3><a href="{escape(n['url'])}" rel="noopener" target="_blank">{escape(n['titulo'])}</a></h3>
+            <p>{escape(n['resumo'])}</p>
           </li>"""
 
 
@@ -46,11 +45,13 @@ def edicao(e):
         else '        <p class="vazio">Nenhuma notícia relevante desde a última edição.</p>'
     )
     titulo = escape(e.get("titulo") or f"Edição de {br(e['data'])}")
-    periodo = f"<p>{escape(e['periodo'])}</p>" if e.get("periodo") else ""
+    q = len(e["noticias"])
+    conta = "sem notícias novas" if not q else f"{q} {'notícia' if q == 1 else 'notícias'}"
+    periodo = f"{escape(e['periodo'])} · {conta}" if e.get("periodo") else conta.capitalize()
     return f"""      <article class="edicao" id="e-{e['data']}">
         <header>
-          <span class="dia tab"><small>Edição</small>{br(e['data'])[:5]}</span>
-          <div><h2 class="cond">{titulo}</h2>{periodo}</div>
+          <h2 class="cond">{titulo}</h2>
+          <p>{periodo}</p>
         </header>
 {corpo}
       </article>"""
@@ -85,15 +86,6 @@ SCRIPT = """<script>
   if(q){q.closest('.busca').hidden=false;q.addEventListener('input',aplica);}
 }
 </script>"""
-
-GEO = """    <div class="geo" aria-hidden="true">
-      <svg viewBox="0 0 520 520" fill="none" stroke="#d9c8ea" stroke-opacity=".22" stroke-width="1.5">
-        <rect x="40" y="40" width="140" height="140" rx="6"/><rect x="190" y="40" width="140" height="140" rx="6" fill="#17375e" fill-opacity=".45" stroke="none"/><rect x="340" y="40" width="140" height="140" rx="6"/>
-        <rect x="40" y="190" width="140" height="140" rx="6"/><rect x="190" y="190" width="140" height="140" rx="6"/><rect x="340" y="190" width="140" height="140" rx="6" fill="#8e2f3a" fill-opacity=".35" stroke="none"/>
-        <rect x="40" y="340" width="140" height="140" rx="6"/><rect x="190" y="340" width="140" height="140" rx="6"/><rect x="340" y="340" width="140" height="140" rx="6"/>
-      </svg>
-    </div>"""
-
 
 def pagina(rel, titulo, canonical, descricao, abertura, miolo):
     return f"""<!DOCTYPE html>
@@ -136,8 +128,7 @@ def pagina(rel, titulo, canonical, descricao, abertura, miolo):
 </header>
 
 <main>
-  <section class="serie">
-{GEO}
+  <section class="abre">
     <div class="wrap">
 {abertura}
     </div>
@@ -152,7 +143,7 @@ def pagina(rel, titulo, canonical, descricao, abertura, miolo):
 
 <footer>
   <div class="wrap">
-    <img src="{rel}marca/rj-assinatura-escuro.svg" alt="Rodrigo Jeronimo" width="145" height="36">
+    <img src="{rel}marca/rj-assinatura-claro.svg" alt="Rodrigo Jeronimo" width="145" height="36">
     <span>© {date.today().year} Rodrigo Jeronimo · São Paulo, Brasil · <a href="{rel}blog/">Blog</a> · <a href="{rel}clipping/arquivo/">Arquivo do Clipping</a> · <a href="{rel}marca/">Manual da marca</a></span>
   </div>
 </footer>
@@ -160,11 +151,6 @@ def pagina(rel, titulo, canonical, descricao, abertura, miolo):
 </body>
 </html>
 """
-
-
-LEGENDA = '      <div class="legenda">' + "".join(
-    f'<span class="chip {k}"><i></i>{v}</span>' for k, v in TEMAS.items()
-) + "</div>"
 
 
 def main():
@@ -182,17 +168,20 @@ def main():
     corte = (hoje - timedelta(days=JANELA_DIAS)).isoformat()
     recentes = [e for e in eds if e["data"] >= corte] or eds[:1]
 
-    abertura = """      <span class="rotulo">Clipping · segundas, quartas e sextas</span>
-      <h1 class="cond">O que mexeu com o turismo e o seguro viagem. <span class="voz">Em três linhas.</span></h1>
-      <p>As notícias de seguro viagem, turismo e aviação, e as de economia e política que afetam a viagem. Título, resumo e o link para a matéria original.</p>
-""" + LEGENDA
+    abertura = """      <h1 class="cond">O que mexeu com o mercado. <span class="voz">Em três linhas.</span></h1>
+      <div class="quem">
+        <p class="nome">Clipping</p>
+        <p class="papel">Seguro viagem, turismo e aviação · segundas, quartas e sextas</p>
+        <p class="txt">As notícias do setor e as de economia e política que afetam a viagem, com título, resumo e o link para a matéria original. A fonte principal é a PANROTAS.</p>
+        <div class="acao"><a class="botao" href="arquivo/">Ver todas as edições</a></div>
+      </div>"""
     miolo = (
         FILTROS
         + "\n\n"
         + "\n".join(edicao(e) for e in recentes)
         + f"""
 
-      <p class="nota"><b>Como funciona.</b> Uma edição nova toda segunda, quarta e sexta, sempre no topo. A fonte principal é a PANROTAS, com notícias de outros veículos quando o assunto pede. Aqui ficam os últimos {JANELA_DIAS} dias.<br><a class="arq" href="arquivo/">Ver todas as edições no Arquivo</a></p>"""
+      <p class="nota">Aqui ficam as edições dos últimos {JANELA_DIAS} dias. As anteriores estão no <a href="arquivo/">arquivo</a>.</p>"""
     )
     (RAIZ / "clipping" / "index.html").write_text(
         pagina(
@@ -207,10 +196,13 @@ def main():
     )
 
     total = sum(len(e["noticias"]) for e in eds)
-    abertura_arq = f"""      <span class="rotulo">Clipping · arquivo</span>
-      <h1 class="cond">Todas as edições. <span class="voz">Desde a estreia.</span></h1>
-      <p>{len(eds)} {'edição' if len(eds) == 1 else 'edições'} e {total} {'notícia' if total == 1 else 'notícias'} de seguro viagem, turismo, aviação, economia e política. Busque por palavra ou filtre por tema.</p>
-""" + LEGENDA
+    abertura_arq = f"""      <h1 class="cond">Todas as edições. <span class="voz">Desde a estreia.</span></h1>
+      <div class="quem">
+        <p class="nome">Arquivo do Clipping</p>
+        <p class="papel">{len(eds)} {'edição' if len(eds) == 1 else 'edições'} · {total} {'notícia' if total == 1 else 'notícias'}</p>
+        <p class="txt">Seguro viagem, turismo, aviação, economia e política. Busque por palavra ou filtre por tema.</p>
+        <div class="acao"><a class="botao" href="../">Ver as edições recentes</a></div>
+      </div>"""
     indice = '      <nav class="indice" aria-label="Edições">' + " · ".join(
         f'<a href="#e-{e["data"]}">{br(e["data"])}</a>' for e in eds
     ) + "</nav>"
@@ -221,7 +213,7 @@ def main():
     miolo_arq = (
         busca + "\n" + FILTROS + "\n" + indice + "\n\n"
         + "\n".join(edicao(e) for e in eds)
-        + '\n\n      <p class="nota"><a class="arq" href="../">Voltar para as edições recentes</a></p>'
+        
     )
     (RAIZ / "clipping" / "arquivo").mkdir(exist_ok=True)
     (RAIZ / "clipping" / "arquivo" / "index.html").write_text(
