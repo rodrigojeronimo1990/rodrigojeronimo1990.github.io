@@ -33,11 +33,11 @@ const faixa=(p,a,b)=>Math.min(Math.max((p-a)/(b-a),0),1),suave=k=>1-(1-k)**3;
 let atual=-1,pend=false;
 function cenaEm(p){
   const cel=innerWidth<=640;$('#fusao').setAttribute('viewBox',cel?'-50 0 200 116':'-130 0 360 116');
-  const x=(cel?50:130)*(1-suave(faixa(p,.05,.5)));
+  const x=(cel?50:130)*(1-suave(faixa(p,.28,.6)));
   f.az.setAttribute('transform',`translate(${-x} 0)`);f.vi.setAttribute('transform',`translate(${x} 0)`);
-  f.vi.style.opacity=1-.5*faixa(p,.3,.5);
-  f.ro.style.opacity=faixa(p,.45,.58);f.si.style.opacity=.25+.75*faixa(p,.45,.58);
-  f.le.style.opacity=faixa(p,.58,.7);f.po.setAttribute('transform',`translate(0 ${-10*(1-suave(faixa(p,.72,.86)))})`);
+  f.vi.style.opacity=1-.5*faixa(p,.45,.6);
+  f.ro.style.opacity=faixa(p,.56,.68);f.si.style.opacity=.25+.75*faixa(p,.56,.68);
+  f.le.style.opacity=faixa(p,.68,.78);f.po.setAttribute('transform',`translate(0 ${-10*(1-suave(faixa(p,.78,.88)))})`);
 }
 function rola(){
   pend=false;const h=innerHeight,doc=document.documentElement;
@@ -45,7 +45,8 @@ function rola(){
   let i=-1;secs.forEach((s,n)=>{if(s.getBoundingClientRect().top<h*.4)i=n});
   if(i!==atual){atual=i;links.forEach((a,n)=>n===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
     if(i>=0)lista.scrollTo({left:links[i].offsetLeft-lista.offsetLeft-lista.clientWidth/2+links[i].offsetWidth/2,behavior:calmo?'auto':'smooth'})}
-  if(!calmo){const r=cena.getBoundingClientRect();cenaEm(Math.min(Math.max((h*.35-r.top)/(r.height-h*.65),0),1))}
+  if(!calmo){/* 0 quando o palco ocupa a tela inteira, 1 quando ele se solta */
+    const r=cena.getBoundingClientRect(),q=cena.firstElementChild;cenaEm(faixa(52-r.top,0,Math.max(r.height-q.offsetHeight,1)))}
 }
 addEventListener('scroll',()=>{if(!pend){pend=true;requestAnimationFrame(rola)}},{passive:true});
 addEventListener('resize',rola);
