@@ -81,7 +81,7 @@ h3{margin:0}
 .tracos span{font-size:25px;color:var(--vinho)}
 
 /* cena da ideia */
-.cena{height:240vh;padding:0;border-top:1px solid var(--linha)}
+.cena{height:320vh;padding:0;border-top:1px solid var(--linha)}
 .palco-cena{position:sticky;top:52px;height:calc(100vh - 52px);min-height:520px;display:flex;align-items:center;overflow:hidden}
 .palco-cena h2{text-align:center}
 .palco-cena h2 .voz{color:var(--vinho)}
@@ -323,7 +323,7 @@ footer img{height:34px;width:auto;display:block}
   .a-pil,.a-mail,.a-card,.a-slide{grid-column:1/-1}
   .fundo{height:auto;min-height:280px}
   .recortes{height:240px;gap:12px}
-  .cena{height:200vh}.amostras{grid-template-columns:repeat(5,44px)}
+  .cena{height:280vh}.amostras{grid-template-columns:repeat(5,44px)}
 }
 @media (max-width:640px){
   .wrap{padding:0 20px}
