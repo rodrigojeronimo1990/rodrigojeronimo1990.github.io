@@ -2,12 +2,13 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<title>Brandbook · Rodrigo Jeronimo</title>
+<script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Manual da marca · Rodrigo Jeronimo</title>
-<meta name="description" content="Como e por que a marca pessoal de Rodrigo Jeronimo foi construída: conceito, cores, tipografia, monograma e regras de uso.">
+<meta name="description" content="O brandbook da marca pessoal de Rodrigo Jeronimo: estratégia, monograma, cores, tipografia, voz, movimento, aplicações e arquivos.">
 <meta name="theme-color" content="#3a1f4d">
-<meta property="og:title" content="Manual da marca · Rodrigo Jeronimo">
-<meta property="og:description" content="Preço é decisão de risco. E de gente. O conceito por trás da marca.">
+<meta property="og:title" content="Brandbook · Rodrigo Jeronimo">
+<meta property="og:description" content="Preço é decisão de risco. E de gente. A ideia, as peças, as regras e os arquivos da marca.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://rodrigojeronimo.com.br/marca/">
 <meta property="og:image" content="https://rodrigojeronimo.com.br/marca/icone-512.png">
@@ -17,127 +18,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Newsreader:ital,opsz,wght@1,6..72,400..500&display=swap" rel="stylesheet">
-<style>
-:root{--roxo:#3a1f4d;--azul:#17375e;--vinho:#8e2f3a;--papel:#f4f2f6;--tinta:#18141f;--cinza:#565062;--lilas:#d9c8ea;--azul-claro:#a9c6e8;--coral:#f0b4bc;--linha:#ddd6e3}
-*{box-sizing:border-box}
-body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.65 "Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
-.cond{font-stretch:88%;font-weight:800;letter-spacing:-.02em;line-height:1.04}
-.voz{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
-.tab{font-variant-numeric:tabular-nums lining-nums}
-.rotulo{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.topo{position:sticky;top:0;z-index:50;background:var(--papel);border-bottom:1px solid var(--linha)}
-.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
-.topo img{display:block;height:44px;width:auto}
-.topo .volta{font-weight:600;font-size:15px;color:var(--cinza);text-decoration:none;padding:12px 0}
-.topo .volta:hover{color:var(--roxo)}
-
-.abertura{background:var(--roxo);color:#fff}
-.abertura .wrap{padding-top:88px;padding-bottom:88px}
-.abertura .rotulo{color:var(--lilas)}
-.abertura h1{margin:14px 0 0;font-size:clamp(42px,6.4vw,80px);max-width:16ch}
-.abertura h1 .voz{color:var(--coral)}
-.abertura p{color:#ece6f2;font-size:19px;max-width:640px;margin:28px 0 0}
-
-section{padding:88px 0;border-bottom:1px solid var(--linha)}
-.cap{display:grid;grid-template-columns:260px 1fr;gap:56px}
-.cap>header .n{color:var(--azul);font-size:15px;font-weight:700}
-.cap>header h2{margin:8px 0 0;font-size:clamp(30px,3.6vw,44px);color:var(--roxo)}
-.texto{max-width:680px}
-.texto p{margin:0 0 18px}
-.texto .citacao{font-size:24px;line-height:1.4;color:var(--vinho);margin:8px 0 26px}
-
-/* conceito */
-.eixo{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:0;margin-top:34px;border:1px solid var(--linha);border-radius:14px;overflow:hidden;background:#fff}
-.eixo>div{padding:24px}
-.eixo .sinal{display:flex;align-items:center;padding:0 6px;color:var(--cinza);font-weight:700;font-size:22px}
-.eixo .tec{border-top:6px solid var(--azul)}
-.eixo .hum{border-top:6px solid var(--vinho)}
-.eixo .sin{border-top:6px solid var(--roxo);background:var(--roxo);color:#fff}
-.eixo h3{margin:0 0 6px;font-size:22px}
-.eixo p{margin:0;font-size:15px;color:#3b3545}
-.eixo .sin p{color:#ece6f2}
-
-/* paleta */
-.paleta{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
-.cor{border-radius:14px;overflow:hidden;border:1px solid var(--linha);background:#fff}
-.cor .am{height:120px;padding:16px;display:flex;align-items:flex-end;font-weight:700}
-.cor .info{padding:14px 16px 16px;font-size:14px}
-.cor .info b{display:block;font-size:16px}
-.cor .info .hex{color:var(--cinza)}
-.cor .info .uso{margin-top:6px;color:#3b3545}
-.claros{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:16px;background:var(--roxo);border-radius:14px;overflow:hidden}
-.claros div{padding:20px;color:#fff;font-size:14px}
-.claros i{display:block;width:100%;height:10px;border-radius:3px;margin-bottom:12px}
-.claros b{display:block;font-size:16px}
-.contraste{width:100%;border-collapse:collapse;margin-top:28px;font-size:15px}
-.contraste th{text-align:left;font-weight:700;color:var(--cinza);padding:10px 12px;border-bottom:2px solid var(--roxo)}
-.contraste td{padding:10px 12px;border-bottom:1px solid var(--linha)}
-.contraste td.r{font-weight:700;color:var(--azul)}
-.contraste .ruim{color:var(--vinho)}
-.contraste .mostra{display:inline-block;padding:2px 10px;border-radius:6px;font-weight:700}
-
-/* tipografia */
-.tipos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
-.tipo{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:28px}
-.tipo .amostra{font-size:64px;line-height:1;color:var(--roxo);margin:10px 0 18px}
-.tipo .amostra.voz{color:var(--vinho)}
-.tipo p{margin:0;font-size:15px;color:#3b3545}
-.escala{margin-top:16px;background:#fff;border:1px solid var(--linha);border-radius:14px;padding:8px 28px}
-.escala div{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--linha)}
-.escala div:last-child{border-bottom:0}
-.escala small{color:var(--cinza);font-size:13px;font-weight:600}
-
-/* monograma */
-.monos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:30px}
-.mono{border-radius:14px;border:1px solid var(--linha);overflow:hidden;background:#fff}
-.mono .palco{height:220px;display:flex;align-items:center;justify-content:center}
-.mono .palco img{max-height:120px;max-width:80%}
-.mono .palco.escuro{background:var(--roxo)}
-.mono .palco.tinta{background:var(--tinta)}
-.mono p{margin:0;padding:14px 18px;font-size:14px;color:#3b3545}
-.descartes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
-.descartes div{border-top:2px solid var(--linha);padding-top:12px;font-size:15px;color:#3b3545}
-.descartes b{display:block;color:var(--tinta)}
-
-/* regras */
-.regras{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
-.regras>div{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:26px}
-.regras h3{margin:0 0 12px;font-size:20px}
-.regras .sim h3{color:var(--azul)}
-.regras .nao h3{color:var(--vinho)}
-.regras ul{margin:0;padding-left:18px;color:#3b3545}
-.regras li{margin:6px 0}
-
-.fecho{background:var(--roxo);color:#fff;border:0}
-.fecho .wrap{max-width:820px}
-.fecho p{font-size:clamp(26px,3.2vw,38px);line-height:1.25;margin:0}
-.fecho p .voz{color:var(--coral)}
-.fecho a{display:inline-flex;align-items:center;min-height:48px;margin-top:32px;padding:0 22px;border-radius:999px;background:#fff;color:var(--roxo);font-weight:700;text-decoration:none}
-.fecho a:hover{background:var(--lilas)}
-footer{background:var(--tinta);color:#cfc6d9;padding:36px 0;font-size:14px}
-footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-footer img{height:36px;width:auto;display:block}
-
-@media (max-width:900px){
-  .cap{grid-template-columns:1fr;gap:24px}
-  .paleta{grid-template-columns:1fr 1fr}
-  .tipos,.regras,.monos{grid-template-columns:1fr}
-  .eixo{grid-template-columns:1fr}
-  .eixo .sinal{justify-content:center;padding:4px 0}
-  .descartes{grid-template-columns:1fr}
-  .claros{grid-template-columns:1fr}
-  .contraste{font-size:14px}
-}
-@media (max-width:640px){
-  section{padding:64px 0}
-  .tipo .amostra{font-size:48px}
-  .escala div{grid-template-columns:1fr;gap:4px}
-}
-</style>
+<link rel="stylesheet" href="brandbook.css">
 </head>
 <body>
+
+<!-- Peças do monograma, reutilizadas em toda a página -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="p-cel" d="M17 8H83A9 9 0 0 1 92 17V83A9 9 0 0 1 83 92H17A9 9 0 0 1 8 83V17A9 9 0 0 1 17 8Z"/>
+    <path id="p-r" transform="translate(21 84) scale(.09 -.09)" d="M63.9 0V526.4H179.2L189.8 444.1H196.8Q207.5 470.2 223.3 491.6Q239.1 513 263 525.8Q286.8 538.7 319.2 538.7Q336 538.7 350.1 535.4Q364.1 532.2 371.1 529V402.7H328.3Q297 402.7 273.4 394.2Q249.7 385.7 233.8 368Q218 350.3 210.3 324.1Q202.7 297.9 202.7 263.2V0Z"/>
+    <path id="p-j" transform="translate(52.5 84) scale(.09 -.09)" d="M61.1 -188.1Q46.7 -188.1 29.2 -186.1Q11.7 -184.1 -5.1 -180.4Q-21.8 -176.7 -33.1 -172.4V-80.8H17.3Q40.3 -80.8 52.1 -68.2Q63.9 -55.7 63.9 -31.7V526.4H202.7V-43.1Q202.7 -82.8 189.5 -115.8Q176.4 -148.7 145.7 -168.4Q115 -188.1 61.1 -188.1Z"/>
+    <path id="p-pingo" transform="translate(52.5 84) scale(.09 -.09)" d="M63.9 603.3V723.4H202.7V603.3Z"/>
+    <clipPath id="c-dentro"><use href="#p-cel"/></clipPath>
+    <clipPath id="c-fora"><path d="M0 92H110V120H0Z"/></clipPath>
+    <symbol id="mono" viewBox="4 4 92 102">
+      <use href="#p-cel" fill="var(--cel,#3a1f4d)"/><use href="#p-r" fill="var(--let,#fff)"/>
+      <g clip-path="url(#c-dentro)"><use href="#p-j" fill="var(--let,#fff)"/></g>
+      <g clip-path="url(#c-fora)"><use href="#p-j" fill="var(--ponta,#8e2f3a)"/></g>
+      <use href="#p-pingo" fill="var(--pingo,#f0b4bc)"/>
+    </symbol>
+    <symbol id="mono-sem-ponta" viewBox="4 4 92 102">
+      <use href="#p-cel" fill="#3a1f4d"/><use href="#p-r" fill="#fff"/>
+      <g clip-path="url(#c-dentro)"><use href="#p-j" fill="#fff"/></g><use href="#p-pingo" fill="#f0b4bc"/>
+    </symbol>
+    <symbol id="reta-curva" viewBox="0 0 400 400" preserveAspectRatio="xMaxYMid slice">
+      <path d="M82 460L272 -60" stroke="#17375e" stroke-width="148" fill="none"/>
+      <path d="M205 430C262 290 322 212 420 194" stroke="#8e2f3a" stroke-width="50" fill="none"/>
+    </symbol>
+  </defs>
+</svg>
+
 <header class="topo">
   <div class="wrap">
     <a href="../" aria-label="Rodrigo Jeronimo, página inicial"><img src="rj-assinatura-claro.svg" alt="Rodrigo Jeronimo" width="177" height="44"></a>
@@ -145,143 +55,367 @@ footer img{height:36px;width:auto;display:block}
   </div>
 </header>
 
-<div class="abertura">
+<div class="abertura" id="inicio">
   <div class="wrap">
-    <div class="rotulo">Manual da marca</div>
-    <h1 class="cond">Uma marca construída como eu precifico: <span class="voz">com critério e com gente.</span></h1>
-    <p>Trabalho decidindo preço. Então resolvi tratar a minha marca pessoal como uma decisão de precificação: entender o que ela precisa comunicar, testar alternativas, descartar o que não se sustenta e documentar o porquê. Esta página é esse registro.</p>
+    <div class="ab-txt">
+      <h1 class="cond">Uma marca construída como eu precifico: <span class="voz">com critério e com gente.</span></h1>
+      <p>Este é o brandbook da minha marca pessoal: a ideia, as peças, as regras e os arquivos. Cada escolha está aqui com o motivo dela.</p>
+      <p class="edicao">Brandbook, 2ª edição. Dezembro de 2026.</p>
+    </div>
+    <div class="ab-mono">
+      <svg id="construcao" viewBox="-14 -10 128 130" role="img" aria-label="O monograma rj sendo construído a partir de uma célula">
+        <g class="guias">
+          <path d="M8 -10V120M92 -10V120M-14 8H114M-14 92H114M-14 84H114M-14 36.6H114M26.75 -10V120M70.74 -10V120"/>
+        </g>
+        <use class="cel" href="#p-cel" fill="#fff"/>
+        <path class="contorno" pathLength="1" d="M17 8H83A9 9 0 0 1 92 17V83A9 9 0 0 1 83 92H17A9 9 0 0 1 8 83V17A9 9 0 0 1 17 8Z"/>
+        <g clip-path="url(#c-dentro)"><use class="l-r" href="#p-r" fill="#3a1f4d"/><use class="l-j" href="#p-j" fill="#3a1f4d"/></g>
+        <use class="l-pingo" href="#p-pingo" fill="#8e2f3a"/>
+        <g clip-path="url(#c-fora)"><use class="l-ponta" href="#p-j" fill="#f0b4bc"/></g>
+      </svg>
+      <button class="rever" type="button" data-rever="#construcao">Ver a construção de novo</button>
+    </div>
   </div>
 </div>
 
+<nav class="caps" aria-label="Capítulos do brandbook">
+  <div class="wrap"><ol>
+    <li><a href="#estrategia">Estratégia</a></li><li><a href="#ideia">Ideia</a></li><li><a href="#monograma">Monograma</a></li><li><a href="#cores">Cores</a></li><li><a href="#tipografia">Tipografia</a></li><li><a href="#voz">Voz</a></li><li><a href="#grafica">Linguagem gráfica</a></li><li><a href="#movimento">Movimento</a></li><li><a href="#aplicacoes">Aplicações</a></li><li><a href="#arquivos">Arquivos</a></li>
+  </ol></div>
+  <i class="prog" aria-hidden="true"></i>
+</nav>
+
 <main>
-  <section>
-    <div class="wrap cap">
-      <header><div class="n tab">01</div><h2 class="cond">O conceito</h2></header>
-      <div class="texto">
-        <p class="voz citacao">Preço é decisão de risco. E de gente.</p>
-        <p>Precificar exige rigor com dados: demanda, concorrência, sinistralidade, elasticidade. Mas um preço só funciona quando faz sentido para quem vende e para quem compra: o agente de viagens, a operadora, o cliente final, o time comercial. É essa visão do negócio inteiro, e não só da planilha, que eu queria que a marca carregasse.</p>
-        <p>Por isso a identidade tem dois lados que se encontram:</p>
-        <div class="eixo">
-          <div class="tec"><h3 class="cond">Técnico</h3><p>Azul. Precisão, dados, proteção. Aparece em números, datas e tudo que é medida.</p></div>
-          <div class="sinal" aria-hidden="true">+</div>
-          <div class="hum"><h3 class="cond">Humano</h3><p>Vinho. O olhar 360, a relação com canais e parceiros, o lado comercial.</p></div>
-          <div class="sinal" aria-hidden="true">=</div>
-          <div class="sin"><h3 class="cond">Síntese</h3><p>Berinjela, a mistura dos dois. É a cor principal da marca.</p></div>
-        </div>
+<!-- ESTRATÉGIA -->
+<section id="estrategia">
+  <div class="wrap">
+    <p class="essencia sobe"><span class="cond">Preço é decisão de risco.</span> <span class="voz">E de gente.</span></p>
+    <div class="estr">
+      <div class="sobe">
+        <h2 class="cond">Estratégia</h2>
+        <p>Precificar exige rigor com dados: demanda, concorrência, sinistralidade, elasticidade. Mas um preço só funciona quando faz sentido para quem vende e para quem compra. É essa visão do negócio inteiro, e não só da planilha, que a marca carrega.</p>
       </div>
+      <dl class="linhas">
+        <div class="sobe"><dt>Posicionamento</dt><dd>Especialista em precificação de produtos e serviços de turismo, que une o rigor dos dados à visão comercial do negócio inteiro.</dd></div>
+        <div class="sobe"><dt>Para quem</dt><dd>Quem decide produto, preço e canal no turismo: seguradoras, empresas de assistência, operadoras, agências e consolidadoras.</dd></div>
+        <div class="sobe"><dt>Promessa</dt><dd>Um preço que se explica na planilha e se sustenta na conversa de venda.</dd></div>
+        <div class="sobe"><dt>Sustentação</dt><dd>Mais de dez anos no turismo, em pacotes, terrestre, seguro viagem e assistência.</dd></div>
+      </dl>
     </div>
-  </section>
+    <h3 class="cond sub sobe">Personalidade</h3>
+    <ul class="tracos">
+      <li class="sobe"><b class="cond">Preciso</b><span class="voz">sem ser frio</span></li>
+      <li class="sobe"><b class="cond">Direto</b><span class="voz">sem ser seco</span></li>
+      <li class="sobe"><b class="cond">Curioso</b><span class="voz">sem se dispersar</span></li>
+      <li class="sobe"><b class="cond">Próximo</b><span class="voz">sem perder o rigor</span></li>
+    </ul>
+  </div>
+</section>
 
-  <section>
-    <div class="wrap cap">
-      <header><div class="n tab">02</div><h2 class="cond">Cores</h2></header>
-      <div class="texto" style="max-width:none">
-        <p style="max-width:680px">Busquei tons escuros e sóbrios, sem a saturação típica de marcas de varejo, e evitei combinações que lembrassem empresas por onde passei. A paleta tem três cores de identidade, duas neutras e três tons claros para usar sobre o fundo escuro.</p>
-        <div class="paleta">
-          <div class="cor"><div class="am" style="background:#3a1f4d;color:#fff">Aa</div><div class="info"><b>Berinjela</b><span class="hex tab">#3A1F4D</span><div class="uso">Cor principal. Fundos, títulos, a célula do monograma.</div></div></div>
-          <div class="cor"><div class="am" style="background:#17375e;color:#fff">Aa</div><div class="info"><b>Azul técnico</b><span class="hex tab">#17375E</span><div class="uso">Números, datas, informação técnica.</div></div></div>
-          <div class="cor"><div class="am" style="background:#8e2f3a;color:#fff">Aa</div><div class="info"><b>Vinho humano</b><span class="hex tab">#8E2F3A</span><div class="uso">A voz humana, empresas e relações, destaques.</div></div></div>
-          <div class="cor"><div class="am" style="background:#f4f2f6;color:#18141f">Aa</div><div class="info"><b>Papel e tinta</b><span class="hex tab">#F4F2F6 · #18141F</span><div class="uso">Fundo claro e texto corrido.</div></div></div>
-        </div>
-        <div class="claros">
-          <div><i style="background:#d9c8ea"></i><b>Lilás</b><span class="tab">#D9C8EA</span> · rótulos sobre berinjela</div>
-          <div><i style="background:#a9c6e8"></i><b>Azul claro</b><span class="tab">#A9C6E8</span> · o técnico sobre fundo escuro</div>
-          <div><i style="background:#f0b4bc"></i><b>Coral claro</b><span class="tab">#F0B4BC</span> · o humano sobre fundo escuro</div>
-        </div>
-        <table class="contraste">
-          <caption class="rotulo" style="text-align:left;color:var(--cinza);padding:0 0 10px">Contraste (WCAG, mínimo 4,5:1 para texto)</caption>
-          <thead><tr><th>Combinação</th><th>Contraste</th><th>Uso</th></tr></thead>
-          <tbody>
-            <tr><td><span class="mostra" style="background:#f4f2f6;color:#3a1f4d;border:1px solid #ddd6e3">Berinjela sobre papel</span></td><td class="r tab">12,7:1</td><td>Títulos</td></tr>
-            <tr><td><span class="mostra" style="background:#f4f2f6;color:#17375e;border:1px solid #ddd6e3">Azul sobre papel</span></td><td class="r tab">10,8:1</td><td>Números e datas</td></tr>
-            <tr><td><span class="mostra" style="background:#f4f2f6;color:#8e2f3a;border:1px solid #ddd6e3">Vinho sobre papel</span></td><td class="r tab">7,2:1</td><td>Voz humana e destaques</td></tr>
-            <tr><td><span class="mostra" style="background:#3a1f4d;color:#f0b4bc">Coral claro sobre berinjela</span></td><td class="r tab">8,1:1</td><td>Voz humana no escuro</td></tr>
-            <tr><td><span class="mostra" style="background:#3a1f4d;color:#a9c6e8">Azul claro sobre berinjela</span></td><td class="r tab">8,0:1</td><td>Técnico no escuro</td></tr>
-            <tr><td><span class="mostra" style="background:#3a1f4d;color:#8e2f3a">Vinho sobre berinjela</span></td><td class="r tab ruim">1,8:1</td><td class="ruim">Não usar para texto</td></tr>
-          </tbody>
-        </table>
-        <p style="max-width:680px;margin-top:22px;color:var(--cinza);font-size:15px">Azul e berinjela têm brilho quase igual (1,2:1 entre si). Por isso nunca diferencio informação só por essas duas cores: sempre há também um rótulo, um peso ou uma forma.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap cap">
-      <header><div class="n tab">03</div><h2 class="cond">Tipografia</h2></header>
-      <div class="texto" style="max-width:none">
-        <p style="max-width:680px">Duas fontes, uma para cada lado do conceito. Testei fontes monoespaçadas, aquelas com cara de terminal, e descartei: comunicavam &quot;sistema&quot; demais e gente de menos.</p>
-        <div class="tipos">
-          <div class="tipo"><div class="rotulo" style="color:var(--azul)">Técnico · Archivo</div><div class="amostra cond">Preço 37,7%</div><p>Uma grotesca com largura variável. Uso condensada e pesada nos títulos, regular no texto, e números tabulares para que colunas de valores fiquem alinhadas.</p></div>
-          <div class="tipo"><div class="rotulo" style="color:var(--vinho)">Humano · Newsreader itálico</div><div class="amostra voz">e de gente.</div><p>Uma serifada de leitura editorial. Aparece pouco e sempre em itálico, como uma frase dita em voz alta no meio de um relatório.</p></div>
-        </div>
-        <div class="escala">
-          <div><small>Título · Archivo 800, condensada</small><span class="cond" style="font-size:40px;color:var(--roxo)">Onde eu gero valor</span></div>
-          <div><small>Número · Archivo 800, tabular</small><span class="cond tab" style="font-size:40px;color:var(--azul)">450+ regras</span></div>
-          <div><small>Voz · Newsreader itálico</small><span class="voz" style="font-size:28px;color:var(--vinho)">olhando o negócio inteiro.</span></div>
-          <div><small>Texto · Archivo 400</small><span>Estruturação do processo de precificação, tarifas e regras por canal.</span></div>
-          <div><small>Rótulo · Archivo 700</small><span class="rotulo" style="color:var(--cinza)">Trajetória · Formação</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap cap">
-      <header><div class="n tab">04</div><h2 class="cond">Monograma</h2></header>
-      <div class="texto" style="max-width:none">
-        <p style="max-width:680px">Um &quot;rj&quot; minúsculo dentro de uma célula, como a de uma planilha ou de uma tabela de tarifas. O pingo do j vem em coral claro, e a perna do j escapa da célula em vinho: o técnico organiza, mas a decisão sempre passa um pouco do quadrado.</p>
-        <div class="monos">
-          <div class="mono"><div class="palco"><img src="rj-monograma-claro.svg" alt="Monograma rj sobre fundo claro"></div><p>Versão principal, sobre fundos claros.</p></div>
-          <div class="mono"><div class="palco escuro"><img src="rj-monograma-escuro.svg" alt="Monograma rj sobre fundo berinjela"></div><p>Versão para fundos escuros.</p></div>
-          <div class="mono"><div class="palco"><img src="rj-assinatura-claro.svg" alt="Assinatura com monograma e nome" style="max-height:72px"></div><p>Assinatura: monograma com nome, para o topo do site e documentos.</p></div>
-        </div>
-        <p style="max-width:680px;margin-top:30px"><b>O que ficou pelo caminho.</b> Antes de chegar à célula, testei e descartei outras rotas:</p>
-        <div class="descartes">
-          <div><b>Ligadura RJ</b>As letras unidas eram lidas como &quot;JR&quot;.</div>
-          <div><b>Bifurcação</b>A ideia de caminhos de decisão ficou abstrata demais em tamanho pequeno.</div>
-          <div><b>Rota com seta</b>Lembrava a seta de uma marca muito conhecida.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap cap">
-      <header><div class="n tab">05</div><h2 class="cond">Regras de uso</h2></header>
-      <div class="texto" style="max-width:none">
-        <div class="regras">
-          <div class="sim"><h3 class="cond">Fazer</h3><ul>
-            <li>Azul para o que é técnico e medido; vinho para o que é humano e relacional.</li>
-            <li>Berinjela como fundo de destaque, com texto branco ou nos tons claros.</li>
-            <li>Newsreader só em itálico e em frases curtas.</li>
-            <li>Números sempre em Archivo tabular.</li>
-            <li>Deixar respiro em volta do monograma, de pelo menos metade da largura da célula.</li>
-          </ul></div>
-          <div class="nao"><h3 class="cond">Evitar</h3><ul>
-            <li>Vinho sobre berinjela em texto.</li>
-            <li>Diferenciar informação só pela cor, sem rótulo.</li>
-            <li>Fontes monoespaçadas, gradientes e sombras.</li>
-            <li>Distorcer, girar ou recolorir o monograma.</li>
-            <li>Métricas na capa do LinkedIn: ali, no máximo, o tempo de experiência.</li>
-          </ul></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="fecho">
+<!-- IDEIA -->
+<section id="ideia" class="cena">
+  <div class="palco-cena">
     <div class="wrap">
-      <p class="cond">Uma marca, como um preço, se sustenta quando cada escolha tem um motivo. <span class="voz">E quando alguém do outro lado entende.</span></p>
-      <a href="../">Voltar ao site</a>
+      <h2 class="cond">Dois lados, <span class="voz">uma célula</span></h2>
+      <svg id="fusao" viewBox="-130 0 360 116" role="img" aria-label="Uma célula azul e uma célula vinho se encontram e formam a célula berinjela com o monograma">
+        <use class="f-az" href="#p-cel" fill="#17375e"/>
+        <use class="f-vi" href="#p-cel" fill="#8e2f3a"/>
+        <use class="f-ro" href="#p-cel" fill="#3a1f4d"/>
+        <g class="f-le"><use href="#p-r" fill="#fff"/><g clip-path="url(#c-dentro)"><use href="#p-j" fill="#fff"/></g><use href="#p-pingo" fill="#f0b4bc"/></g>
+        <g clip-path="url(#c-fora)"><use class="f-po" href="#p-j" fill="#8e2f3a"/></g>
+      </svg>
+      <div class="legs">
+        <div class="tec"><h3 class="cond">Técnico</h3><p>Azul e linha reta. Precisão, dados, proteção: tudo o que é medida.</p></div>
+        <div class="sin"><h3 class="cond">Síntese</h3><p>Berinjela, a mescla dos dois. É a cor principal e a casa do monograma.</p></div>
+        <div class="hum"><h3 class="cond">Humano</h3><p>Vinho e curva. O olhar 360, a relação com canais, o lado comercial.</p></div>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
+
+<!-- MONOGRAMA -->
+<section id="monograma" class="suave">
+  <div class="wrap">
+    <div class="cab">
+      <h2 class="cond sobe">Monograma</h2>
+      <p class="sobe">Um "rj" minúsculo dentro de uma célula, como a de uma planilha ou de uma tabela de tarifas. A ponta do j escapa: o técnico organiza, mas a decisão sempre passa um pouco do quadrado.</p>
+    </div>
+    <div class="oficina sobe">
+      <div class="mesa">
+        <svg id="tecnico" viewBox="-52 -48 204 200" role="img" aria-label="Desenho técnico do monograma" data-modo="construcao">
+          <g class="m m-construcao">
+            <path class="g" d="M8 -20V126M92 -20V126M-24 8H124M-24 92H124M26.75 -8V114M39.24 -8V114M58.25 -8V114M70.74 -8V114M-12 36.6H112M-12 84H112M-12 100.9H112"/>
+          </g>
+          <g class="m m-protecao"><rect x="-34" y="-34" width="168" height="177" fill="#d9c8ea" opacity=".45"/>
+            <path class="cota" d="M-34 50H8M92 50H134M50 -34V8M50 101V143"/><text x="-13" y="46">½</text><text x="113" y="46">½</text><text x="55" y="-11">½</text><text x="55" y="125">½</text></g>
+          <use href="#mono" x="4" y="4" width="92" height="102"/>
+          <g class="m m-construcao">
+            <path class="cota" d="M8 -14H92M58.25 109H70.74M110 92V100.9"/>
+            <text x="50" y="-18">6,7 x</text><text x="64.5" y="117">x</text><text x="114" y="99" class="e">0,7 x</text>
+          </g>
+          <g class="m m-anatomia">
+            <path class="cota" d="M22 22H-8M64 24H108M38 60H-8M62 97H108"/>
+            <text x="-11" y="24" class="d">célula</text><text x="111" y="26" class="e">pingo</text><text x="-11" y="62" class="d">letras</text><text x="111" y="99" class="e">ponta</text>
+          </g>
+        </svg>
+      </div>
+      <div class="ctrl">
+        <div class="abas" role="group" aria-label="Ver o monograma por">
+          <button type="button" data-modo="construcao" aria-pressed="true">Construção</button>
+          <button type="button" data-modo="protecao" aria-pressed="false">Área de proteção</button>
+          <button type="button" data-modo="anatomia" aria-pressed="false">Anatomia</button>
+        </div>
+        <div class="exp" data-exp="construcao"><p>A medida de tudo é <b>x</b>, a espessura da haste do j. A célula tem 6,7 x de lado e a ponta sai 0,7 x, quase o mesmo valor do raio dos cantos.</p></div>
+        <div class="exp" data-exp="protecao" hidden><p>Nada entra a menos de <b>metade da largura da célula</b>, contada também a partir da ponta do j. Em peças pequenas, prefira mais respiro, nunca menos.</p></div>
+        <div class="exp" data-exp="anatomia" hidden><p><b>Célula:</b> o critério, a estrutura. <b>Letras:</b> Archivo, minúsculas, sem cerimônia. <b>Pingo:</b> coral claro, o primeiro sinal de gente. <b>Ponta:</b> vinho, a decisão que passa do quadrado.</p></div>
+      </div>
+    </div>
+
+    <h3 class="cond sub sobe">Versões</h3>
+    <div class="versoes">
+      <figure class="v1 sobe"><div><img src="rj-assinatura-claro.svg" alt="Assinatura completa com monograma, nome e linha de apoio" loading="lazy"></div><figcaption><b>Assinatura completa.</b> Site, documentos e peças grandes.</figcaption></figure>
+      <figure class="v2 escuro sobe"><div><img src="rj-assinatura-curta-escuro.svg" alt="Assinatura curta em fundo berinjela" loading="lazy"></div><figcaption><b>Assinatura curta.</b> E-mail e espaços estreitos.</figcaption></figure>
+      <figure class="sobe"><div><img src="rj-monograma-claro.svg" alt="Monograma em fundo claro" loading="lazy"></div><figcaption><b>Principal.</b> Fundo claro.</figcaption></figure>
+      <figure class="escuro sobe"><div><img src="rj-monograma-escuro.svg" alt="Monograma em fundo escuro" loading="lazy"></div><figcaption><b>Negativa.</b> Fundo berinjela.</figcaption></figure>
+      <figure class="sobe"><div><img src="rj-monograma-uma-cor-preto.svg" alt="Monograma em uma cor, tinta" loading="lazy"></div><figcaption><b>Uma cor, tinta.</b> Carimbo, nota fiscal.</figcaption></figure>
+      <figure class="foto sobe"><div><img src="rj-monograma-uma-cor-branco.svg" alt="Monograma em uma cor, branco" loading="lazy"></div><figcaption><b>Uma cor, branco.</b> Gravação, bordado.</figcaption></figure>
+    </div>
+
+    <div class="reducao sobe">
+      <div>
+        <h3 class="cond sub">Tamanho mínimo</h3>
+        <p>Arraste e veja qual versão usar. Abaixo de 270 px, a linha de apoio perde leitura e a curta funciona melhor.</p>
+        <label for="larg">Largura disponível: <output id="larg-o" class="tab">320 px</output></label>
+        <input id="larg" type="range" min="16" max="420" value="320">
+        <p class="veredito" id="larg-v" aria-live="polite"></p>
+      </div>
+      <div class="amostra-red"><img id="larg-i" src="rj-assinatura-claro.svg" alt=""></div>
+    </div>
+
+    <h3 class="cond sub sobe">Usos indevidos</h3>
+    <ul class="indevidos">
+      <li class="sobe"><div><svg style="transform:scaleX(1.45)"><use href="#mono"/></svg></div>Distorcer</li>
+      <li class="sobe"><div><svg style="transform:rotate(-14deg)"><use href="#mono"/></svg></div>Girar</li>
+      <li class="sobe"><div><svg style="--cel:#1b7f79;--ponta:#e08a1e;--pingo:#ffe08a"><use href="#mono"/></svg></div>Trocar as cores</li>
+      <li class="sobe"><div><svg><use href="#mono-sem-ponta"/></svg></div>Cortar a ponta do j</li>
+      <li class="sobe"><div><svg style="filter:drop-shadow(5px 7px 5px rgba(0,0,0,.5))"><use href="#mono"/></svg></div>Aplicar sombra</li>
+      <li class="sobe"><div style="background:#17375e"><svg><use href="#mono"/></svg></div>Usar a versão clara no escuro</li>
+    </ul>
+
+    <div class="caminho">
+      <div class="sobe"><h3 class="cond sub">O que ficou pelo caminho</h3>
+        <p><b>Ligadura RJ.</b> As letras unidas eram lidas como "JR".</p>
+        <p><b>Bifurcação.</b> A ideia de caminhos de decisão ficou abstrata demais em tamanho pequeno.</p>
+        <p><b>Rota com seta.</b> Lembrava a seta de uma marca muito conhecida.</p></div>
+      <figure class="sobe"><div><img src="aplicacoes/estudo-1.png" alt="Estudo com letras soltas, sem célula" loading="lazy"><img src="aplicacoes/estudo-2.png" alt="Estudo com RJ maiúsculo na célula" loading="lazy"><img src="aplicacoes/estudo-3.png" alt="Estudo com letras serifadas" loading="lazy"><img src="aplicacoes/estudo-4.png" alt="Estudo com letras cortadas por uma linha" loading="lazy"></div><figcaption>Estudos da segunda rodada. A célula e o minúsculo saíram daqui.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- CORES -->
+<section id="cores">
+  <div class="wrap">
+    <div class="cab">
+      <h2 class="cond sobe">Cores</h2>
+      <p class="sobe">Tons escuros e sóbrios, sem a saturação típica do varejo. A largura de cada faixa é a proporção de uso: muito branco, berinjela com peso, azul e vinho em dose certa. Clique para copiar o código.</p>
+    </div>
+  </div>
+  <div class="faixas" id="faixas"></div>
+  <div class="wrap">
+    <p class="nota-cor">Os valores CMYK são uma conversão de partida. Antes de imprimir, peça uma prova de cor.</p>
+    <div class="lab sobe">
+      <div>
+        <h3 class="cond sub">Teste de contraste</h3>
+        <p>Escolha o texto e o fundo. O mínimo para texto é 4,5:1 (WCAG AA).</p>
+        <fieldset><legend>Texto</legend><div class="amostras" id="lab-t"></div></fieldset>
+        <fieldset><legend>Fundo</legend><div class="amostras" id="lab-f"></div></fieldset>
+      </div>
+      <div class="lab-res" id="lab-res" aria-live="polite"><p class="cond" id="lab-x">Preço é decisão</p><p id="lab-p">Texto corrido no tamanho em que as pessoas realmente leem.</p><div><strong class="cond tab" id="lab-r"></strong><span id="lab-v"></span></div></div>
+    </div>
+    <p class="regra sobe">Azul e berinjela têm brilho quase igual. Por isso a cor nunca trabalha sozinha: <span class="voz">há sempre um rótulo, um peso ou uma forma junto.</span></p>
+  </div>
+</section>
+
+<!-- TIPOGRAFIA -->
+<section id="tipografia" class="suave">
+  <div class="wrap">
+    <div class="cab">
+      <h2 class="cond sobe">Tipografia</h2>
+      <p class="sobe">Duas fontes, uma para cada lado da ideia. Testei as monoespaçadas, com cara de terminal, e descartei: diziam "sistema" demais e gente de menos.</p>
+    </div>
+    <div class="especimes">
+      <div class="sobe"><span class="gde cond">Rg</span><h3 class="cond">Archivo</h3><p>O lado técnico. Condensada (88%) e pesada nos títulos, regular no texto, números tabulares.</p><p class="glifos cond tab">ABCDEFGHIJKLM abcdefghijklm 0123456789 %+R$</p></div>
+      <div class="sobe"><span class="gde voz">Rg</span><h3 class="voz">Newsreader itálico</h3><p>O lado humano. Aparece pouco, em frases curtas, como algo dito em voz alta no meio de um relatório.</p><p class="glifos voz">ABCDEFGHIJKLM abcdefghijklm e de gente.</p></div>
+    </div>
+    <div class="testador sobe">
+      <div class="campos">
+        <h3 class="cond sub">Escreva um título da marca</h3>
+        <label for="t-tec">A frase técnica</label><input id="t-tec" maxlength="46" value="Preço é decisão de risco.">
+        <label for="t-hum">O complemento humano</label><input id="t-hum" maxlength="38" value="E de gente.">
+      </div>
+      <p class="saida" aria-live="polite"><span class="cond" id="o-tec">Preço é decisão de risco.</span><span class="voz" id="o-hum">E de gente.</span></p>
+    </div>
+    <dl class="escala">
+      <div class="sobe"><dt>Título<small>Archivo 800, 88%, 32 a 84 px, entrelinha 1,02</small></dt><dd class="cond" style="font-size:clamp(32px,4.6vw,56px);color:var(--roxo)">Onde eu gero valor</dd></div>
+      <div class="sobe"><dt>Número<small>Archivo 800 tabular, 48 a 68 px</small></dt><dd class="cond tab" style="font-size:clamp(36px,4.6vw,56px);color:var(--azul)">1.234,5</dd></div>
+      <div class="sobe"><dt>Voz<small>Newsreader 400 itálico, 19 a 40 px</small></dt><dd class="voz" style="font-size:32px;color:var(--vinho)">olhando o negócio inteiro.</dd></div>
+      <div class="sobe"><dt>Texto<small>Archivo 400, 17 px, entrelinha 1,6</small></dt><dd>Estruturação do processo de precificação, tarifas e regras por canal.</dd></div>
+      <div class="sobe"><dt>Apoio<small>Archivo 600, 14 px</small></dt><dd style="font-size:14px;font-weight:600;color:var(--cinza)">São Paulo, dezembro de 2026</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- VOZ -->
+<section id="voz">
+  <div class="wrap">
+    <div class="cab">
+      <h2 class="cond sobe">Voz</h2>
+      <p class="sobe">Escrevo como falo numa reunião boa: a decisão primeiro, o número com contexto e o canal tratado como gente. Os textos abaixo são exemplos.</p>
+    </div>
+    <div class="reescrita sobe">
+      <div class="abas" role="group" aria-label="Exemplos de texto">
+        <button type="button" data-v="0" aria-pressed="true">Apresentação</button><button type="button" data-v="1" aria-pressed="false">Post</button><button type="button" data-v="2" aria-pressed="false">E-mail</button>
+      </div>
+      <div class="ad">
+        <div class="antes"><h3>Antes</h3><p id="v-a"></p></div>
+        <div class="depois"><h3>Depois</h3><p id="v-d" class="cond"></p></div>
+      </div>
+      <p class="porque" id="v-p" aria-live="polite"></p>
+    </div>
+    <div class="vocab">
+      <h3 class="cond sub sobe">Vocabulário</h3>
+      <dl>
+        <div class="sobe"><dt>precificar pacotes vendidos por operadoras</dt><dd><s>precificar operadoras</s>Operadora, agência e consolidadora são canais. O preço é do produto.</dd></div>
+        <div class="sobe"><dt>aéreo</dt><dd><s>passagem aérea, aviação</s>É a palavra que o trade usa.</dd></div>
+        <div class="sobe"><dt>mais de 10 anos</dt><dd><s>+10 anos</s>O sinal de mais fica reservado para resultado.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- LINGUAGEM GRÁFICA -->
+<section id="grafica" class="suave">
+  <div class="wrap">
+    <div class="cab">
+      <h2 class="cond sobe">Linguagem gráfica</h2>
+      <p class="sobe">Quando o j cresce até sair da página, sobram uma reta e uma curva. A reta é o critério; a curva, a decisão. Elas nasceram na capa do LinkedIn e assinam qualquer peça sem repetir o monograma.</p>
+    </div>
+    <div class="recortes sobe" id="recortes">
+      <div class="r-l"><svg preserveAspectRatio="xMaxYMid slice" viewBox="0 0 400 400"><use href="#reta-curva" width="400" height="400"/></svg></div>
+      <div class="r-q"><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 400"><use href="#reta-curva" width="400" height="400"/></svg></div>
+      <div class="r-v"><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 400"><use href="#reta-curva" width="400" height="400"/></svg></div>
+    </div>
+    <div class="regras3">
+      <p class="sobe"><b>Sempre sangrando.</b> A reta e a curva saem da peça por pelo menos dois lados.</p>
+      <p class="sobe"><b>Sempre à direita ou embaixo.</b> O texto fica no lado calmo, com respiro.</p>
+      <p class="sobe"><b>Sempre as duas.</b> Reta sozinha é só técnica; curva sozinha é só enfeite.</p>
+    </div>
+    <div class="dados">
+      <div class="sobe">
+        <h3 class="cond sub">Gráficos e números</h3>
+        <p>O título diz a conclusão. Uma barra ganha o azul, as outras ficam neutras. O valor vai junto da barra, sem eixo decorativo. E o comentário humano fecha, em Newsreader.</p>
+      </div>
+      <figure class="grafico sobe">
+        <figcaption class="cond">A agência vende mais proteção que os outros canais</figcaption>
+        <div class="barras">
+          <div class="on" style="--w:78%"><span>Agência</span><i></i><b class="tab">39%</b></div>
+          <div style="--w:52%"><span>Operadora</span><i></i><b class="tab">26%</b></div>
+          <div style="--w:42%"><span>Consolidadora</span><i></i><b class="tab">21%</b></div>
+          <div style="--w:28%"><span>Site próprio</span><i></i><b class="tab">14%</b></div>
+        </div>
+        <p class="voz">Quem conversa com o viajante explica melhor o risco.</p>
+        <small>Dados fictícios, só para mostrar o estilo.</small>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- MOVIMENTO -->
+<section id="movimento" class="noite">
+  <div class="wrap">
+    <div class="cab">
+      <h2 class="cond sobe">Movimento</h2>
+      <p class="sobe">Tudo que se mexe segue a mesma ideia: o técnico chega ao lugar exato, o número se calcula e o humano escapa um pouco. Uma vez só, sem repetição infinita.</p>
+    </div>
+    <div class="demos">
+      <article class="sobe"><div class="demo d-chega" data-demo="chega" aria-hidden="true"><span></span><span></span><span></span></div><button type="button" class="repetir" aria-label="Repetir animação Chegar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 6.5A7 7 0 1 0 17 10M16 2.5v4.5h-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Repetir animação</button><h3 class="cond">Chegar</h3><p>Textos e blocos sobem 28 px e param. Irmãos entram com 90 ms de diferença.</p><p class="tab tempo">0,6 s</p></article>
+      <article class="sobe"><div class="demo d-conta" data-demo="conta" aria-hidden="true"><b class="cond tab" id="d-num">1.234,5</b></div><button type="button" class="repetir" aria-label="Repetir animação Calcular"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 6.5A7 7 0 1 0 17 10M16 2.5v4.5h-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Repetir animação</button><h3 class="cond">Calcular</h3><p>Números contam do zero ao valor e desaceleram no fim. Só para resultado, nunca para data.</p><p class="tab tempo">1,3 s</p></article>
+      <article class="sobe"><div class="demo d-escapa" data-demo="escapa" aria-hidden="true"><svg viewBox="4 4 92 102"><use href="#p-cel" fill="#fff"/><use href="#p-r" fill="#3a1f4d"/><g clip-path="url(#c-dentro)"><use href="#p-j" fill="#3a1f4d"/></g><use href="#p-pingo" class="dp" fill="#8e2f3a"/><g clip-path="url(#c-fora)"><use class="de" href="#p-j" fill="#f0b4bc"/></g></svg></div><button type="button" class="repetir" aria-label="Repetir animação Escapar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 6.5A7 7 0 1 0 17 10M16 2.5v4.5h-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Repetir animação</button><h3 class="cond">Escapar</h3><p>No monograma, a célula aparece primeiro e a ponta do j sai por último.</p><p class="tab tempo">0,5 s, depois de 0,3 s</p></article>
+    </div>
+    <p class="calmo sobe">Quem ativa "reduzir movimento" no aparelho vê tudo pronto, sem animação.</p>
+  </div>
+</section>
+
+<!-- APLICAÇÕES -->
+<section id="aplicacoes">
+  <div class="wrap">
+    <div class="cab">
+      <h2 class="cond sobe">Aplicações</h2>
+      <p class="sobe">A marca trabalhando. As peças em uso já estão no ar; os estudos mostram como ela se comporta quando a próxima peça chegar.</p>
+    </div>
+    <div class="apps">
+      <figure class="a-capa sobe"><img src="aplicacoes/capa-linkedin.png" alt="Capa do LinkedIn em berinjela com a frase Preço é decisão de risco. E de gente." loading="lazy"><figcaption><b>Capa do LinkedIn.</b> Sem métricas; no máximo, o tempo de experiência.</figcaption></figure>
+      <figure class="a-pil sobe"><div class="fundo"><img src="aplicacoes/pilula-1.png" alt="Capa da Pílula de Pricing número 1" loading="lazy"><img src="aplicacoes/pilula-2.png" alt="Capa da Pílula de Pricing número 2" loading="lazy"></div><figcaption><b>Pílula de Pricing.</b> Em uso no blog e no LinkedIn.</figcaption></figure>
+      <figure class="a-mail sobe"><div class="fundo mail"><div class="janela"><p>Obrigado pela conversa. Mando a proposta até sexta.</p><div class="ass"><svg><use href="#mono"/></svg><div><b>Rodrigo Jeronimo</b><span>rodrigojeronimo.com.br</span></div></div></div></div><figcaption><b>Assinatura de e-mail.</b> Em uso: monograma, nome e site, nada mais.</figcaption></figure>
+      <figure class="a-card sobe"><div class="fundo mesa-card"><button type="button" class="cartao" aria-label="Virar o cartão de visita"><span class="face fr"><svg class="sg" preserveAspectRatio="xMaxYMid slice" viewBox="0 0 400 400"><use href="#reta-curva" width="400" height="400"/></svg><svg class="mn" style="--cel:#fff;--let:#3a1f4d;--ponta:#f0b4bc;--pingo:#8e2f3a"><use href="#mono"/></svg></span><span class="face vs"><b class="cond">Rodrigo Jeronimo</b><em>Pricing e revenue no turismo</em><i>rodrigojeronimo.com.br</i></span></button></div><figcaption><b>Cartão de visita.</b> Estudo. Toque para virar.</figcaption></figure>
+      <figure class="a-slide sobe"><div class="fundo"><div class="slide"><p class="cond">Preço é estratégia, não tabela. <span class="voz">E cada número tem um time por trás.</span></p><div class="sl-p"><svg style="--cel:#3a1f4d"><use href="#mono"/></svg><span>Título do encontro, 2027</span></div><svg class="sg" preserveAspectRatio="xMaxYMid slice" viewBox="0 0 400 400"><use href="#reta-curva" width="400" height="400"/></svg></div></div><figcaption><b>Slide de palestra.</b> Estudo, em fundo claro para projetor.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ARQUIVOS -->
+<section id="arquivos" class="suave">
+  <div class="wrap">
+    <div class="cab">
+      <h2 class="cond sobe">Arquivos</h2>
+      <p class="sobe">SVG para tela e gráfica, PNG para o que não aceita vetor. Na dúvida, baixe o kit completo.</p>
+    </div>
+    <div class="arqs">
+      <a class="kit sobe" href="rj-kit-da-marca.zip" download><svg style="--cel:#fff;--let:#3a1f4d;--ponta:#f0b4bc;--pingo:#8e2f3a"><use href="#mono"/></svg><span class="cond">Baixar o kit completo</span><small>ZIP com todas as versões, SVG e PNG</small></a>
+      <ul class="lista-arq sobe">
+        <li><a href="rj-assinatura-claro.svg" download>Assinatura completa, fundo claro</a><span>SVG</span></li>
+        <li><a href="rj-assinatura-escuro.svg" download>Assinatura completa, fundo escuro</a><span>SVG</span></li>
+        <li><a href="rj-assinatura-curta-claro.svg" download>Assinatura curta, fundo claro</a><span>SVG</span></li>
+        <li><a href="rj-assinatura-curta-escuro.svg" download>Assinatura curta, fundo escuro</a><span>SVG</span></li>
+        <li><a href="rj-monograma-claro.svg" download>Monograma, fundo claro</a><span>SVG</span></li>
+        <li><a href="rj-monograma-escuro.svg" download>Monograma, fundo escuro</a><span>SVG</span></li>
+        <li><a href="rj-monograma-uma-cor-preto.svg" download>Monograma em uma cor, tinta</a><span>SVG</span></li>
+        <li><a href="rj-monograma-uma-cor-branco.svg" download>Monograma em uma cor, branco</a><span>SVG</span></li>
+        <li><a href="icone-512.png" download>Ícone 512 px</a><span>PNG</span></li>
+      </ul>
+    </div>
+    <div class="fim2">
+      <div class="sobe"><h3 class="cond sub">Antes de publicar</h3>
+        <ul class="check">
+          <li><label><input type="checkbox" id="k1"> A decisão aparece na primeira frase?</label></li>
+          <li><label><input type="checkbox" id="k2"> Azul está no que é medida e vinho no que é relação?</label></li>
+          <li><label><input type="checkbox" id="k3"> O texto passa de 4,5:1 de contraste?</label></li>
+          <li><label><input type="checkbox" id="k4"> O monograma tem meia célula de respiro?</label></li>
+          <li><label><input type="checkbox" id="k5"> A versão da assinatura cabe no tamanho da peça?</label></li>
+          <li><label><input type="checkbox" id="k6"> Newsreader só em itálico e em frase curta?</label></li>
+        </ul></div>
+      <div class="sobe"><h3 class="cond sub">Registro de edições</h3>
+        <dl class="edicoes"><div><dt>2ª edição</dt><dd>Dezembro de 2026. Estratégia, voz, linguagem gráfica, movimento, aplicações, assinatura curta, versões de uma cor e kit de arquivos.</dd></div><div><dt>1ª edição</dt><dd>Dezembro de 2026. Conceito, cores, tipografia, monograma e regras de uso.</dd></div></dl></div>
+    </div>
+  </div>
+</section>
+
+<section class="fecho">
+  <div class="wrap">
+    <p class="cond sobe">Uma marca, como um preço, se sustenta quando cada escolha tem um motivo. <span class="voz">E quando alguém do outro lado entende.</span></p>
+    <a class="botao sobe" href="../">Voltar ao site</a>
+  </div>
+  <svg class="sg" aria-hidden="true" preserveAspectRatio="xMaxYMid slice" viewBox="0 0 400 400"><use href="#reta-curva" width="400" height="400"/></svg>
+</section>
 </main>
 
 <footer>
   <div class="wrap">
-    <img src="rj-assinatura-escuro.svg" alt="Rodrigo Jeronimo" width="145" height="36">
-    <span>© 2026 Rodrigo Jeronimo · São Paulo, Brasil · <a href="../">rodrigojeronimo.com.br</a></span>
+    <img src="rj-assinatura-claro.svg" alt="Rodrigo Jeronimo" width="137" height="34">
+    <span>© 2026 Rodrigo Jeronimo, São Paulo, Brasil. <a href="../">rodrigojeronimo.com.br</a></span>
   </div>
 </footer>
+<div class="aviso" role="status" id="aviso"></div>
+<script src="brandbook.js"></script>
 </body>
 </html>
