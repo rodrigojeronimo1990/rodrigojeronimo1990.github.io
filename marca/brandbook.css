@@ -346,9 +346,3 @@ footer img{height:34px;width:auto;display:block}
   .js .sobe,.js .barras i{opacity:1;transform:none}
   .cena{height:auto}.palco-cena{position:static;height:auto;padding:84px 0}
 }
-
-/* repetir as demonstrações de movimento */
-.repetir{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:14px;padding:0 16px;border-radius:8px;border:0;background:#fff;color:var(--roxo);font-weight:700;font-size:15px;cursor:pointer}
-.repetir:hover{background:var(--lilas)}
-.repetir[hidden]{display:none}
-.repetir svg{width:18px;height:18px}
