@@ -21,9 +21,10 @@ if(!calmo)cons.classList.add('toca');else $('.rever').hidden=true;
 $('.rever').onclick=()=>reinicia(cons,'toca');
 
 /* demonstrações de movimento */
-function conta(el){const alvo=1234.5;let t0;const passo=t=>{t0??=t;const k=Math.min((t-t0)/1300,1);el.textContent=fmt(alvo*(1-(1-k)**3),1);if(k<1)requestAnimationFrame(passo)};requestAnimationFrame(passo)}
+let vez=0;
+function conta(el){const alvo=1234.5,minha=++vez;let t0;const passo=t=>{if(minha!==vez)return;t0??=t;const k=Math.min((t-t0)/1300,1);el.textContent=fmt(alvo*(1-(1-k)**3),1);if(k<1)requestAnimationFrame(passo)};requestAnimationFrame(passo)}
 function demo(d){if(calmo)return;if(d.dataset.demo==='conta')conta($('#d-num'));else reinicia(d,'vai')}
-$$('.demo').forEach(d=>d.onclick=()=>demo(d));
+$$('.demo').forEach(d=>{const b=d.nextElementSibling;b.hidden=calmo;d.onclick=b.onclick=()=>demo(d)});
 
 /* capítulos, progresso e a cena da ideia seguem a rolagem */
 const links=$$('.caps a'),secs=links.map(a=>$(a.getAttribute('href'))),lista=$('.caps ol'),cena=$('#ideia');
@@ -57,7 +58,7 @@ abasM.forEach(b=>b.onclick=()=>{marca(abasM,b);$('#tecnico').dataset.modo=b.data
 /* tamanho mínimo */
 const lg=$('#larg'),li=$('#larg-i');
 function tamanho(){
-  const v=+lg.value,[a,t]=v>=270?['rj-assinatura-claro.svg','<b>Assinatura completa.</b> Mínimo de 270 px na tela ou 60 mm no papel.']
+  const v=+lg.value,[a,t]=v>=270?['rj-assinatura-claro.svg','<b>Assinatura completa.</b> Ideal a partir de 270 px na tela ou 60 mm no papel.']
     :v>=120?['rj-assinatura-curta-claro.svg','<b>Assinatura curta.</b> De 120 a 269 px na tela, ou a partir de 25 mm no papel.']
     :v>=24?['rj-monograma-claro.svg','<b>Só o monograma.</b> De 24 a 119 px na tela, ou a partir de 8 mm no papel.']
     :['favicon-32.png','<b>Favicon.</b> Abaixo de 24 px, só na aba do navegador e nunca menor que 16 px.'];

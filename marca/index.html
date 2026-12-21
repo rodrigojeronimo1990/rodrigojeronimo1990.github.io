@@ -50,7 +50,7 @@
 
 <header class="topo">
   <div class="wrap">
-    <a href="../" aria-label="Rodrigo Jeronimo, página inicial"><img src="rj-assinatura-curta-claro.svg" alt="Rodrigo Jeronimo" width="177" height="44"></a>
+    <a href="../" aria-label="Rodrigo Jeronimo, página inicial"><img src="rj-assinatura-claro.svg" alt="Rodrigo Jeronimo" width="177" height="44"></a>
     <a class="volta" href="../">Voltar ao site</a>
   </div>
 </header>
@@ -173,8 +173,8 @@
 
     <h3 class="cond sub sobe">Versões</h3>
     <div class="versoes">
-      <figure class="v1 sobe"><div><img src="rj-assinatura-claro.svg" alt="Assinatura completa com monograma, nome e linha de apoio" loading="lazy"></div><figcaption><b>Assinatura completa.</b> Documentos e peças grandes.</figcaption></figure>
-      <figure class="v2 escuro sobe"><div><img src="rj-assinatura-curta-escuro.svg" alt="Assinatura curta em fundo berinjela" loading="lazy"></div><figcaption><b>Assinatura curta.</b> Topo do site, e-mail, rodapés.</figcaption></figure>
+      <figure class="v1 sobe"><div><img src="rj-assinatura-claro.svg" alt="Assinatura completa com monograma, nome e linha de apoio" loading="lazy"></div><figcaption><b>Assinatura completa.</b> Site, documentos e peças grandes.</figcaption></figure>
+      <figure class="v2 escuro sobe"><div><img src="rj-assinatura-curta-escuro.svg" alt="Assinatura curta em fundo berinjela" loading="lazy"></div><figcaption><b>Assinatura curta.</b> E-mail e espaços estreitos.</figcaption></figure>
       <figure class="sobe"><div><img src="rj-monograma-claro.svg" alt="Monograma em fundo claro" loading="lazy"></div><figcaption><b>Principal.</b> Fundo claro.</figcaption></figure>
       <figure class="escuro sobe"><div><img src="rj-monograma-escuro.svg" alt="Monograma em fundo escuro" loading="lazy"></div><figcaption><b>Negativa.</b> Fundo berinjela.</figcaption></figure>
       <figure class="sobe"><div><img src="rj-monograma-uma-cor-preto.svg" alt="Monograma em uma cor, tinta" loading="lazy"></div><figcaption><b>Uma cor, tinta.</b> Carimbo, nota fiscal.</figcaption></figure>
@@ -184,7 +184,7 @@
     <div class="reducao sobe">
       <div>
         <h3 class="cond sub">Tamanho mínimo</h3>
-        <p>Arraste e veja qual versão usar. Abaixo de 270 px, a linha de apoio deixa de ser lida.</p>
+        <p>Arraste e veja qual versão usar. Abaixo de 270 px, a linha de apoio perde leitura e a curta funciona melhor.</p>
         <label for="larg">Largura disponível: <output id="larg-o" class="tab">320 px</output></label>
         <input id="larg" type="range" min="16" max="420" value="320">
         <p class="veredito" id="larg-v" aria-live="polite"></p>
@@ -338,11 +338,11 @@
       <p class="sobe">Tudo que se mexe segue a mesma ideia: o técnico chega ao lugar exato, o número se calcula e o humano escapa um pouco. Uma vez só, sem repetição infinita.</p>
     </div>
     <div class="demos">
-      <article class="sobe"><button type="button" class="demo d-chega" data-demo="chega" aria-label="Rever a animação Chegar"><span></span><span></span><span></span></button><h3 class="cond">Chegar</h3><p>Textos e blocos sobem 28 px e param. Irmãos entram com 90 ms de diferença.</p><p class="tab tempo">0,6 s</p></article>
-      <article class="sobe"><button type="button" class="demo d-conta" data-demo="conta" aria-label="Rever a animação Calcular"><b class="cond tab" id="d-num">1.234,5</b></button><h3 class="cond">Calcular</h3><p>Números contam do zero ao valor e desaceleram no fim. Só para resultado, nunca para data.</p><p class="tab tempo">1,3 s</p></article>
-      <article class="sobe"><button type="button" class="demo d-escapa" data-demo="escapa" aria-label="Rever a animação Escapar"><svg viewBox="4 4 92 102"><use href="#p-cel" fill="#fff"/><use href="#p-r" fill="#3a1f4d"/><g clip-path="url(#c-dentro)"><use href="#p-j" fill="#3a1f4d"/></g><use href="#p-pingo" class="dp" fill="#8e2f3a"/><g clip-path="url(#c-fora)"><use class="de" href="#p-j" fill="#f0b4bc"/></g></svg></button><h3 class="cond">Escapar</h3><p>No monograma, a célula aparece primeiro e a ponta do j sai por último.</p><p class="tab tempo">0,5 s, depois de 0,3 s</p></article>
+      <article class="sobe"><div class="demo d-chega" data-demo="chega" aria-hidden="true"><span></span><span></span><span></span></div><button type="button" class="repetir" aria-label="Repetir animação Chegar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 6.5A7 7 0 1 0 17 10M16 2.5v4.5h-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Repetir animação</button><h3 class="cond">Chegar</h3><p>Textos e blocos sobem 28 px e param. Irmãos entram com 90 ms de diferença.</p><p class="tab tempo">0,6 s</p></article>
+      <article class="sobe"><div class="demo d-conta" data-demo="conta" aria-hidden="true"><b class="cond tab" id="d-num">1.234,5</b></div><button type="button" class="repetir" aria-label="Repetir animação Calcular"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 6.5A7 7 0 1 0 17 10M16 2.5v4.5h-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Repetir animação</button><h3 class="cond">Calcular</h3><p>Números contam do zero ao valor e desaceleram no fim. Só para resultado, nunca para data.</p><p class="tab tempo">1,3 s</p></article>
+      <article class="sobe"><div class="demo d-escapa" data-demo="escapa" aria-hidden="true"><svg viewBox="4 4 92 102"><use href="#p-cel" fill="#fff"/><use href="#p-r" fill="#3a1f4d"/><g clip-path="url(#c-dentro)"><use href="#p-j" fill="#3a1f4d"/></g><use href="#p-pingo" class="dp" fill="#8e2f3a"/><g clip-path="url(#c-fora)"><use class="de" href="#p-j" fill="#f0b4bc"/></g></svg></div><button type="button" class="repetir" aria-label="Repetir animação Escapar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 6.5A7 7 0 1 0 17 10M16 2.5v4.5h-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Repetir animação</button><h3 class="cond">Escapar</h3><p>No monograma, a célula aparece primeiro e a ponta do j sai por último.</p><p class="tab tempo">0,5 s, depois de 0,3 s</p></article>
     </div>
-    <p class="calmo sobe">Quem ativa "reduzir movimento" no aparelho vê tudo pronto, sem animação. Toque em cada quadro para rever.</p>
+    <p class="calmo sobe">Quem ativa "reduzir movimento" no aparelho vê tudo pronto, sem animação.</p>
   </div>
 </section>
 
@@ -411,7 +411,7 @@
 
 <footer>
   <div class="wrap">
-    <img src="rj-assinatura-curta-claro.svg" alt="Rodrigo Jeronimo" width="137" height="34">
+    <img src="rj-assinatura-claro.svg" alt="Rodrigo Jeronimo" width="137" height="34">
     <span>© 2026 Rodrigo Jeronimo, São Paulo, Brasil. <a href="../">rodrigojeronimo.com.br</a></span>
   </div>
 </footer>
