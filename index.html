@@ -101,6 +101,28 @@ section{padding:96px 0}
 .frente .nota{margin-top:18px;color:var(--vinho);font-size:19px;line-height:1.4}
 .legenda{margin-top:28px;color:var(--cinza);font-size:14px}
 
+/* publicações (blog e clipping) */
+#publicacoes{background:#fff}
+.pubs{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:64px}
+.capa{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:480px;padding:36px;border-radius:12px;background:var(--roxo);color:#fff;text-decoration:none}
+.capa svg{position:absolute;right:0;bottom:0;width:100%;height:100%;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.capa:hover svg{transform:scale(1.05)}
+.capa>*:not(svg){position:relative}
+.capa .num{font-size:15px;font-weight:600;color:var(--lilas)}
+.capa h3{margin:18px 0 16px;font-size:clamp(32px,3.6vw,46px);max-width:12ch}
+.capa .res{color:#ece6f2;max-width:30ch}
+.capa .ler{margin-top:auto;padding-top:28px;font-weight:700}
+.col h3{margin:0;padding-bottom:12px;border-bottom:2px solid var(--roxo);font-size:22px;color:var(--roxo)}
+.col .todas+h3{margin-top:36px}
+.itens{list-style:none;margin:0;padding:0}
+.itens a{display:block;padding:16px 0;border-bottom:1px solid var(--linha);text-decoration:none}
+.itens b{display:block;line-height:1.35}
+.itens.blog b{font-size:20px;font-stretch:88%;font-weight:800;letter-spacing:-.01em;line-height:1.2;margin-bottom:4px}
+.itens span{font-size:14px;color:var(--cinza)}
+.itens a:hover b{color:var(--vinho)}
+.todas{display:inline-block;padding:14px 0;font-weight:700;color:var(--roxo);text-underline-offset:4px}
+.todas:hover{color:var(--vinho)}
+
 /* trajetória */
 .traj{display:grid;grid-template-columns:330px 1fr;gap:72px}
 .lado h2{margin:0 0 18px;font-size:clamp(32px,4vw,48px);color:var(--roxo)}
@@ -136,6 +158,7 @@ footer img{height:34px;width:auto;display:block}
 
 @media (max-width:900px){
   .cab,.traj,.contato .wrap{grid-template-columns:1fr;gap:28px}
+  .pubs{grid-template-columns:minmax(0,1fr);gap:44px}
   .frentes{grid-template-columns:1fr;border-left:0}
   .frente{border-right:0;border-top:1px solid var(--linha);padding:28px 0}
   .livro li{grid-template-columns:1fr;gap:6px}
@@ -157,6 +180,7 @@ footer img{height:34px;width:auto;display:block}
   .livro{grid-template-columns:1fr}
   .livro li{padding:24px 4px;border-right:0}
   .livro{border-left:0}
+  .capa{min-height:430px;padding:26px}
 }
 @media (max-width:375px){
   .topo .marca img{height:28px}
@@ -168,12 +192,12 @@ footer img{height:34px;width:auto;display:block}
 }
 
 /* animações de entrada (referência: heroseguros.com.br) */
-.js .abertura h1,.js .abertura .quem,.js .cab>*,.js .livro li,.js .frente,.js .lado,.js .linha>li,.js .contato .wrap>*{opacity:0;transform:translateY(28px);transition:opacity .6s cubic-bezier(.4,0,.2,1),transform .6s cubic-bezier(.4,0,.2,1);transition-delay:var(--d,0s)}
+.js .abertura h1,.js .abertura .quem,.js .cab>*,.js .livro li,.js .frente,.js .lado,.js .capa,.js .col,.js .linha>li,.js .contato .wrap>*{opacity:0;transform:translateY(28px);transition:opacity .6s cubic-bezier(.4,0,.2,1),transform .6s cubic-bezier(.4,0,.2,1);transition-delay:var(--d,0s)}
 .js .in{opacity:1!important;transform:none!important}
 .js .abertura .quem{--d:.18s}
 .js .cab>*+*{--d:.12s}
 @media (prefers-reduced-motion:reduce){
-  .js .abertura h1,.js .abertura .quem,.js .cab>*,.js .livro li,.js .frente,.js .lado,.js .linha>li,.js .contato .wrap>*{opacity:1;transform:none;transition:none}
+  .js .abertura h1,.js .abertura .quem,.js .cab>*,.js .livro li,.js .frente,.js .lado,.js .capa,.js .col,.js .linha>li,.js .contato .wrap>*{opacity:1;transform:none;transition:none}
 }
 </style>
 </head>
@@ -261,6 +285,41 @@ footer img{height:34px;width:auto;display:block}
     </div>
   </section>
 
+  <!-- Atualiza sozinha: o script no fim da página lê blog/feed.xml e clipping/edicoes.json.
+       O conteúdo abaixo é a reserva para quem abre sem JavaScript. -->
+  <section id="publicacoes">
+    <div class="wrap">
+      <div class="cab">
+        <h2 class="cond">O que ando escrevendo e lendo</h2>
+        <p>Toda semana, um conceito de pricing explicado para quem é do turismo e para quem é de pricing. <span class="voz">Em dois minutos.</span></p>
+      </div>
+      <div class="pubs">
+        <a class="capa" href="blog/limite-nao-dobra-preco/">
+          <svg viewBox="0 0 400 400" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M262 460L452 -60" stroke="#17375e" stroke-width="110" fill="none"/><path d="M235 440C292 340 340 290 440 272" stroke="#8e2f3a" stroke-width="38" fill="none"/></svg>
+          <span class="num">Pílula de Pricing nº 03</span>
+          <h3 class="cond">Dobrar o limite do seguro viagem não dobra o preço</h3>
+          <span class="res">A maioria das despesas médicas em viagem já cabe no limite menor. Dobrar o teto só mexe nos casos raros que passavam dele.</span>
+          <span class="ler">Ler a publicação</span>
+        </a>
+        <div class="col">
+          <h3 class="cond">Mais no blog</h3>
+          <ul class="itens blog">
+            <li><a href="blog/imposto-por-dentro-por-fora/"><b>Imposto por dentro ou por fora: o mesmo 10% que pesa diferente</b><span>Nº 02, 15/12/2026</span></a></li>
+            <li><a href="blog/comissao-por-dentro/"><b>Comissão por dentro: por que +10 pontos não é +10% no preço</b><span>Nº 01, 08/12/2026</span></a></li>
+          </ul>
+          <a class="todas" href="blog/">Ver todas as publicações</a>
+          <h3 class="cond">Últimas do clipping</h3>
+          <ul class="itens clip">
+            <li><a href="https://forbes.com.br/geral/2026/12/cancelamentos-de-voos-provocam-caos-em-guarulhos-na-vespera-de-natal/" target="_blank" rel="noopener"><b>Cancelamentos de Voos Provocam Caos em Guarulhos na Véspera de Natal</b><span>Forbes Brasil, 24/12/2026</span></a></li>
+            <li><a href="https://www.panrotas.com.br/mercado/operadoras/2026/12/europamundo-cresce-76-no-brasil-em-2026-apesar-de-queda-global_234732.html" target="_blank" rel="noopener"><b>Europamundo cresce 7,6% no Brasil em 2026, apesar de queda global</b><span>PANROTAS, 24/12/2026</span></a></li>
+            <li><a href="https://www.panrotas.com.br/mercado/destinos/2026/12/brasil-e-unico-pais-sul-americano-entre-destaques-da-onu-turismo-em-receitas-internacionais_234726.html" target="_blank" rel="noopener"><b>Brasil é único país sul-americano entre destaques da ONU Turismo em receitas internacionais</b><span>PANROTAS, 24/12/2026</span></a></li>
+          </ul>
+          <a class="todas" href="clipping/">Ver todas as notícias</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="trajetoria" style="background:var(--suave)">
     <div class="wrap traj">
       <div class="lado">
@@ -338,10 +397,44 @@ document.getElementById('y').textContent=new Date().getFullYear();
       el.textContent=txt.replace(bruto,v);if(k<1)requestAnimationFrame(passo);else el.textContent=txt}
     requestAnimationFrame(passo);
   }
-  var alvos=document.querySelectorAll('.abertura h1,.abertura .quem,.cab>*,.livro li,.frente,.lado,.linha>li,.contato .wrap>*');
+  var alvos=document.querySelectorAll('.abertura h1,.abertura .quem,.cab>*,.livro li,.frente,.capa,.col,.lado,.linha>li,.contato .wrap>*');
   if(!('IntersectionObserver' in window)){alvos.forEach(function(e){e.classList.add('in')});return}
   var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;var e=en.target;e.classList.add('in');var n=e.querySelector&&e.querySelector('.n');if(n&&e.matches('.livro li'))setTimeout(function(){conta(n)},parseFloat(getComputedStyle(e).getPropertyValue('--d'))*1000||0);io.unobserve(e)})},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
   alvos.forEach(function(e){io.observe(e)});
+})();
+</script>
+<script>
+/* publicações: 3 últimas do blog e 3 primeiras notícias do clipping (mesma ordem da página do clipping) */
+(function(){
+  if(!window.fetch)return;
+  var sec=document.getElementById('publicacoes'),br=function(d){return d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4)};
+  function item(url,titulo,nota,fora){
+    var li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('b'),s=document.createElement('span');
+    a.href=url;if(fora){a.target='_blank';a.rel='noopener'}
+    b.textContent=titulo;s.textContent=nota;a.append(b,s);li.append(a);return li;
+  }
+  function pega(u){return fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw r.status;return r})}
+  pega('blog/feed.xml').then(function(r){return r.text()}).then(function(x){
+    var posts=[].slice.call(new DOMParser().parseFromString(x,'text/xml').querySelectorAll('item')).map(function(i){
+      var v=function(k){var e=i.querySelector(k);return e?e.textContent.trim():''},m=v('title').match(/^(Nº\s*\d+)\s*·\s*(.+)$/),d=new Date(v('pubDate'));
+      return {num:m?m[1]:'',titulo:m?m[2]:v('title'),url:new URL(v('link')).pathname,res:v('description').split(' Comente no LinkedIn:')[0],d:d,
+        data:d.toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',year:'numeric'})};
+    }).sort(function(a,b){return b.d-a.d}).slice(0,3);
+    if(!posts.length)return;
+    var c=sec.querySelector('.capa'),p=posts[0];
+    c.setAttribute('href',p.url);
+    c.querySelector('.num').textContent='Pílula de Pricing'+(p.num?' '+p.num.replace('N','n'):'');
+    c.querySelector('h3').textContent=p.titulo;c.querySelector('.res').textContent=p.res;
+    sec.querySelector('.itens.blog').replaceChildren.apply(sec.querySelector('.itens.blog'),posts.slice(1).map(function(p){return item(p.url,p.titulo,(p.num?p.num+', ':'')+p.data)}));
+  }).catch(function(){});
+  pega('clipping/edicoes.json').then(function(r){return r.json()}).then(function(eds){
+    var desc=function(a,b){return a.data<b.data?1:a.data>b.data?-1:0},ns=[];
+    eds.sort(desc).forEach(function(e){ns=ns.concat(e.noticias.slice().sort(desc))});
+    ns=ns.filter(function(n){return /^https?:/.test(n.url)}).slice(0,3);
+    if(!ns.length)return;
+    var ul=sec.querySelector('.itens.clip');
+    ul.replaceChildren.apply(ul,ns.map(function(n){return item(n.url,n.titulo,n.fonte+', '+br(n.data),true)}));
+  }).catch(function(){});
 })();
 </script>
 </body>
